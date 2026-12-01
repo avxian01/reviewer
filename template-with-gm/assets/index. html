@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>REVIEWER TEMPLATE</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@400;600;700&family=Roboto:wght@400;500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- MathJax: support both $...$ and \\(...\\) inline formulas -->
+  <script src="js/mathjax-config.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/inventory.css">
+
+
+</head>
+<body>
+
+<div class="container">
+
+  <!-- AUTHENTICATION / LOCK SCREEN -->
+  <div id="auth-screen" class="screen active">
+    <div class="auth-container">
+      <div class="auth-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+      <h2>Protected Reviewer</h2>
+      <p style="color: var(--text-muted); font-size: 0.9em; margin-top: 6px;">Enter the passcode to access the reviewer</p>
+
+      <label class="visually-hidden" for="passcode-input">Passcode</label>
+      <input type="password" id="passcode-input" class="auth-input" placeholder="Passcode" autocomplete="new-password" name="random_lock_passcode" data-lpignore="true" onkeyup="if(event.key==='Enter') verifyPasscode()">
+      <div id="auth-error-msg" class="auth-error">Incorrect Passcode!</div>
+
+      <button class="btn" onclick="verifyPasscode()">Unlock Reviewer</button>
+      <div class="app-watermark">@avxianx</div>
+    </div>
+  </div>
+
+  <!-- HOME SCREEN -->
+  <div id="home-screen" class="screen">
+    <div class="header-box">
+      <h1><svg class="av-crest-logo" viewBox="0 0 180 170" role="img" aria-label="AV academic crest" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="avShieldFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#173d68"/>
+      <stop offset="1" stop-color="#0c2340"/>
+    </linearGradient>
+  </defs>
+  <!-- Laurel branches -->
+  <g fill="none" stroke="#e5b84f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 139 C22 119 19 87 32 56"/>
+    <path d="M138 139 C158 119 161 87 148 56"/>
+  </g>
+  <g fill="#e5b84f" stroke="#bd8e2e" stroke-width=".7">
+    <path d="M27 119 C13 116 10 107 12 99 C24 101 30 108 27 119Z"/>
+    <path d="M24 101 C11 96 9 87 13 80 C25 85 29 92 24 101Z"/>
+    <path d="M25 82 C14 75 14 66 19 60 C30 68 32 75 25 82Z"/>
+    <path d="M33 64 C24 55 26 47 33 42 C41 52 41 59 33 64Z"/>
+    <path d="M153 119 C167 116 170 107 168 99 C156 101 150 108 153 119Z"/>
+    <path d="M156 101 C169 96 171 87 167 80 C155 85 151 92 156 101Z"/>
+    <path d="M155 82 C166 75 166 66 161 60 C150 68 148 75 155 82Z"/>
+    <path d="M147 64 C156 55 154 47 147 42 C139 52 139 59 147 64Z"/>
+  </g>
+  <!-- Shield -->
+  <path d="M90 8 L137 24 L133 91 C131 119 113 140 90 153 C67 140 49 119 47 91 L43 24 Z"
+        fill="url(#avShieldFill)" stroke="#e4b64e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M90 16 L129 29 L126 89 C124 113 110 131 90 143 C70 131 56 113 54 89 L51 29 Z"
+        fill="none" stroke="#f6e8c3" stroke-width="1.5" opacity=".9"/>
+  <!-- Graduation cap -->
+  <path d="M64 38 L90 27 L116 38 L90 49 Z" fill="#fff" stroke="#e4b64e" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M73 43 V51 C82 57 98 57 107 51 V43" fill="#fff" stroke="#e4b64e" stroke-width="1.4"/>
+  <path d="M116 38 V53" stroke="#e4b64e" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="116" cy="55" r="2.2" fill="#e4b64e"/>
+  <!-- Clear, readable initials -->
+  <text x="90" y="101" text-anchor="middle" fill="#fff"
+        font-family="Georgia, 'Times New Roman', serif" font-size="43" font-weight="700"
+        letter-spacing="-3">AV</text>
+  <!-- Open book -->
+  <path d="M61 113 Q76 106 90 116 Q104 106 119 113 L119 132 Q103 126 90 136 Q77 126 61 132Z"
+        fill="#fff" stroke="#e4b64e" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M90 116 V136 M65 119 Q77 116 86 122 M94 122 Q103 116 115 119"
+        fill="none" stroke="#173d68" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Small finishing star -->
+  <path d="M90 158 L92.7 164 L99 165 L94.3 169 L95.5 175 L90 172 L84.5 175 L85.7 169 L81 165 L87.3 164Z"
+        fill="#e4b64e" transform="translate(0,-7)"/>
+</svg><span>I.O PSYCHOLOGY REVIEWER</span></h1>
+      <button class="top-action-btn settings-btn" onclick="openSettingsModal()" title="Display Settings"><svg class="ui-icon settings-gear-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33h-.1a1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51l-.09-.04a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82v-.1a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08l.04-.09a1.65 1.65 0 0 0-.33-1.82l-.06-.06A2 2 0 1 1 7.08 4l.06.06a1.65 1.65 0 0 0 1.82.33h.1a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1.08 1.51l.09.04a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.1a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1.08z"/>
+      </svg></button>
+    </div>
+
+
+    <div id="game-mode-home-panel" class="game-mode-home-panel" hidden>
+      <div id="game-player-entry" class="game-player-entry" hidden>
+        <button class="game-player-entry-button" type="button" onclick="openGamePlayerIdentity()" aria-label="Open Player Identity">
+          <span id="game-home-portrait" class="game-home-portrait"></span>
+          <span id="game-home-player-name" class="game-home-player-name">Set Player Name</span>
+        </button>
+      </div>
+
+      <div class="inventory-wallet-row">
+        <div class="home-game-shortcuts">
+          <button class="inventory-open-btn shop-home-btn" type="button" onclick="openShopPage()" aria-label="Open Shop" title="Shop">
+            <img class="inventory-home-icon" src="assets/shop-house.png" alt="" aria-hidden="true">
+            <span class="inventory-home-label">Shop</span>
+          </button>
+          <button class="inventory-open-btn" type="button" onclick="openInventory()" aria-label="Open Inventory" title="Inventory">
+            <img class="inventory-home-icon" src="assets/inventory-icon.png" alt="" aria-hidden="true">
+            <span class="inventory-home-label">Inventory</span>
+            <span id="inventory-home-badge" class="inventory-mail-badge" hidden>0</span>
+          </button>
+        </div>
+        <button id="avcoins-indicator" class="avcoins-indicator" type="button" hidden onclick="openWalletPage()" aria-label="Open Royal Treasury wallet" title="Open Royal Treasury">
+          <span class="avcoin-logo-wrap"><img class="avcoin-logo" src="assets/av-wallet-logo.png" alt="" aria-hidden="true"><span class="avcoins-label">AV Coins</span></span>
+          <strong class="avcoins-home-value"><span id="avcoins-balance">0</span></strong>
+        </button>
+      </div>
+    </div><!-- /game-mode-home-panel -->
+
+    <div class="form-group">
+      <label>Category</label>
+      <div class="custom-select-trigger" id="category-trigger" onclick="openCustomModal('category')">All Categories</div>
+    </div>
+
+    <div class="form-group">
+      <label>Sub-Category</label>
+      <div class="custom-select-trigger disabled" id="subcategory-trigger" onclick="openCustomModal('subcategory')">All Sub-Categories</div>
+    </div>
+
+    <div class="form-group">
+      <label>Mode</label>
+      <div class="custom-select-trigger" id="exam-mode-trigger" onclick="openCustomModal('exam-mode')">Classic</div>
+    </div>
+
+    <div class="form-group" id="exam-timer-group" style="display:none;">
+      <label>Timer Type</label>
+      <div class="custom-select-trigger" id="exam-timer-type-trigger" onclick="openCustomModal('exam-timer-type')">Per Question</div>
+    </div>
+    <div class="form-group" id="exam-duration-group" style="display:none;">
+      <label id="exam-timer-label">Duration</label>
+      <div class="custom-select-trigger" id="exam-timer-trigger" onclick="openCustomModal('exam-timer')">10 seconds</div>
+    </div>
+
+    <div class="form-group">
+      <label>Order</label>
+      <div class="custom-select-trigger" id="order-trigger" onclick="openCustomModal('order')">In Order (Sequential)</div>
+    </div>
+
+    <button id="start-btn" class="btn" style="margin-top: 2px;" onclick="startQuiz(false)">Start Review</button>
+    <button id="game-task-btn" class="game-task-entry" type="button" onclick="openTaskPage()" hidden>
+      <svg class="task-entry-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M8 4.5h8M9 3h6v3H9z" />
+        <rect x="5" y="4.5" width="14" height="17" rx="2" />
+        <path d="m8.5 11 1.8 1.8 4-4M8.5 16.5h7" />
+      </svg>
+      <span>Task</span>
+      <svg class="task-entry-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6" /></svg>
+    </button>
+    <div id="continue-wrap" class="continue-wrap" style="display:none;">
+      <button id="continue-btn" class="btn btn-warning" style="margin-top: 6px;" onclick="continueQuiz()">Continue Review <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6M3 12h12"/></svg></button>
+      <button id="delete-continue-btn" class="continue-delete-btn" type="button" aria-label="Delete saved review progress" title="Delete saved review progress" onclick="confirmDeleteSavedProgress()">×</button>
+    </div>
+    <button id="custom-practice-set-btn" class="btn btn-outline" style="margin-top: 6px;" onclick="openCustomSetScreen()">Custom Practice Set (<span id="home-custom-count">0</span>)</button>
+    <button id="flashcards-mode-btn" class="btn btn-outline" style="margin-top: 6px; display: none;" onclick="enterFlashcardsMode()">Flashcards Mode</button>
+    <button id="review-only-btn" class="btn btn-outline" style="margin-top: 6px;" onclick="openReviewOnlyMode()">Review Only (Notes Index)</button>
+
+  </div>
+
+  <!-- GAME MODE: PLAYER IDENTITY -->
+  <div id="game-player-identity-screen" class="screen game-mode-identity-screen">
+    <button class="game-mode-back" type="button" onclick="backToGameHome()" aria-label="Back to Game Mode">←</button>
+    <div class="game-identity-page-content">
+      <div id="game-identity-portrait" class="game-identity-portrait"></div>
+      <div id="game-identity-player-name" class="game-identity-player-name">Set Player Name</div>
+      <button id="game-set-player-name" class="game-set-player-name" type="button" onclick="openGamePlayerNameCatalog()">Set Player Name</button>
+      <div class="game-identity-actions">
+        <button type="button" onclick="openGameAvatarCatalog()">AVATAR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME MODE: AVATAR CATALOG -->
+  <div id="game-avatar-catalog-screen" class="screen game-mode-identity-screen">
+    <button class="game-mode-back" type="button" onclick="backToGamePlayerIdentity()" aria-label="Back to Player Identity">←</button>
+    <div class="game-mode-catalog-content">
+      <h2 class="game-mode-page-title">AVATAR</h2>
+      <div id="game-avatar-catalog-grid" class="game-mode-catalog-grid" aria-label="Avatar catalog"></div>
+      <div id="game-avatar-catalog-toast" class="game-mode-inline-toast" role="status" aria-live="polite" hidden></div>
+    </div>
+  </div>
+
+  <!-- GAME MODE: AVATAR PREVIEW -->
+  <div id="game-avatar-preview-screen" class="screen game-mode-identity-screen">
+    <button class="game-mode-back" type="button" onclick="cancelGameAvatarPreview()" aria-label="Back to Avatar Catalog">←</button>
+    <div class="game-mode-preview-content">
+      <div id="game-avatar-preview-portrait" class="game-mode-preview-portrait"></div>
+      <h2 id="game-avatar-preview-name" class="game-mode-preview-name">Male Villager</h2>
+      <p id="game-avatar-preview-description" class="game-mode-preview-description"></p>
+      <div id="game-avatar-preview-rarity" class="game-mode-preview-rarity"></div>
+      <div class="game-mode-preview-actions">
+        <button class="game-mode-secondary-action" type="button" onclick="cancelGameAvatarPreview()">CANCEL</button>
+        <button class="game-mode-primary-action" type="button" onclick="confirmGameAvatarPreview()">CONFIRM</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME MODE: ONE-TIME PLAYER NAME CATALOG -->
+  <div id="game-player-name-screen" class="screen game-mode-identity-screen">
+    <button class="game-mode-back" type="button" onclick="backToGamePlayerIdentity()" aria-label="Back to Player Identity">←</button>
+    <div class="game-name-content">
+      <h2 class="game-mode-page-title">PLAYER NAME</h2>
+      <label class="game-name-label" for="game-player-name-input">Choose a name</label>
+      <input id="game-player-name-input" class="game-player-name-input" type="text" maxlength="16" autocomplete="off" placeholder="Enter player name">
+      <div id="game-player-name-suggestions" class="game-name-suggestions" aria-label="Suggested names">
+        <button type="button" data-game-name="Alden">Alden</button>
+        <button type="button" data-game-name="Arin">Arin</button>
+        <button type="button" data-game-name="Cael">Cael</button>
+        <button type="button" data-game-name="Elara">Elara</button>
+        <button type="button" data-game-name="Freya">Freya</button>
+        <button type="button" data-game-name="Lyra">Lyra</button>
+        <button type="button" data-game-name="Rowan">Rowan</button>
+        <button type="button" data-game-name="Mira">Mira</button>
+      </div>
+      <div id="game-name-confirm-panel" class="game-name-confirm-panel" hidden>
+        <p>Save <strong id="game-name-confirm-value"></strong> as your Player Name?</p>
+        <div class="game-mode-preview-actions">
+          <button class="game-mode-secondary-action" type="button" onclick="cancelGamePlayerNameConfirmation()">CANCEL</button>
+          <button class="game-mode-primary-action" type="button" onclick="confirmGamePlayerName()">CONFIRM</button>
+        </div>
+      </div>
+      <button id="game-player-name-continue" class="game-mode-primary-action game-name-continue" type="button" onclick="prepareGamePlayerNameConfirmation()">CONTINUE</button>
+      <div id="game-player-name-error" class="game-name-error" role="alert" hidden></div>
+    </div>
+  </div>
+
+  <!-- CUSTOM PRACTICE SET SCREEN -->
+  <div id="custom-set-screen" class="screen">
+    <div class="header-box">
+      <button class="top-action-btn home-btn" onclick="goToHome()" title="Back to Home"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
+      <h3>Custom Practice Set</h3>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+      <span style="font-weight: 700; font-size: 0.8em; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">
+        Selected Items (<span id="custom-set-count">0</span>)
+      </span>
+      <button class="add-to-custom-btn" style="font-size: 0.85em; padding: 5px 12px;" onclick="openAddItemsModal()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add Items</span></button>
+    </div>
+
+    <div id="custom-items-container" class="terms-list-container"></div>
+
+    <div style="display: flex; gap: 8px; margin-top: 10px;">
+      <button class="btn btn-secondary" style="flex: 1;" onclick="clearCustomSet()">Clear All</button>
+      <button class="btn" style="flex: 2;" onclick="startCustomQuiz()">Start Practice <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6M3 12h12"/></svg></button>
+    </div>
+  </div>
+
+  <!-- REVIEW ONLY (INDEX) SCREEN -->
+  <div id="review-only-screen" class="screen">
+    <div class="header-box">
+      <button class="top-action-btn home-btn" onclick="goToHome()" title="Back to Home"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
+      <h3>Review Notes Index</h3>
+    </div>
+
+    <div class="form-group" style="margin-bottom: 8px;">
+      <label>Category</label>
+      <div class="custom-select-trigger" id="ro-category-trigger" onclick="openCustomModal('ro-category')">All Categories</div>
+    </div>
+
+    <div class="form-group" style="margin-bottom: 8px;">
+      <label>Sub-Category</label>
+      <div class="custom-select-trigger disabled" id="ro-subcategory-trigger" onclick="openCustomModal('ro-subcategory')">All Sub-Categories</div>
+    </div>
+
+    <div class="browse-search-wrap reviewer-search-wrap" style="padding: 8px 0 10px; background: transparent;">
+      <input id="ro-search" class="browse-search-input" type="search"
+        placeholder="Search notes or terms..." aria-label="Search review notes and terms"
+        oninput="renderReviewOnlyTerms()">
+      <button class="reviewer-search-clear" type="button" hidden
+        onclick="clearReviewerSearch('ro-search')" aria-label="Clear notes search" title="Clear search">×</button>
+    </div>
+
+    <div style="margin-top: 4px; font-weight: 700; font-size: 0.8em; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">
+      Terms & Topics (<span id="ro-count" role="status" aria-live="polite" aria-atomic="true">0</span>)
+    </div>
+
+    <div id="terms-list-container" class="terms-list-container"></div>
+  </div>
+
+  <!-- FULL-SCREEN TERM DETAIL VIEW -->
+  <div id="term-detail-screen" class="screen">
+    <div class="header-box">
+      <button class="top-action-btn home-btn" onclick="openReviewOnlyMode()" title="Back to Index"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg></button>
+      <h3 id="term-detail-title">Term Notes</h3>
+    </div>
+
+    <div id="term-detail-category-badge" class="category-badge">Category</div>
+
+    <div class="full-notes-body">
+      <div id="term-detail-text"></div>
+    </div>
+
+    <button class="btn btn-secondary" style="margin-top: 8px;" onclick="openReviewOnlyMode()">Back to Notes Index</button>
+  </div>
+
+  <!-- QUIZ / NOTES SCREEN -->
+  <div id="quiz-screen" class="screen">
+    <div class="header-box">
+      <button class="top-action-btn home-btn" onclick="goToHome()" title="Back to Home"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
+      <h3 id="session-title">Review Session</h3>
+    </div>
+
+    <div id="exam-timer-panel" class="exam-timer-panel" style="display:none;">
+      <span id="exam-timer-caption">TIME REMAINING</span>
+      <strong id="exam-timer-display">00:10</strong>
+    </div>
+
+    <div class="progress-container">
+      <div id="progress-bar" class="progress-bar" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+    </div>
+
+    <div class="quiz-info-row">
+      <span id="question-tracker" class="question-tracker" role="status" aria-live="polite" aria-atomic="true">Quiz 1/3</span>
+      <div style="display:flex; gap:6px; align-items: center; position: relative;">
+        <button id="add-current-custom-btn" class="add-to-custom-btn" onclick="toggleCurrentItemInCustomSet()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Custom</span></button>
+      </div>
+    </div>
+
+    <div>
+      <span id="category-badge" class="category-badge">Category</span>
+    </div>
+
+    <div id="mode-selector-box" style="display:none;">
+      <button id="mode-id"></button><button id="mode-mc"></button>
+    </div>
+
+    <div id="current-streak-counter" class="streak-counter" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4.2 0 7-3 7-7 0-3-1.7-5.2-4.2-7.6.1 2.1-.8 3.2-1.8 3.7C13.2 7.8 10.7 4.5 8 2 8.3 6.1 5 9.1 5 14c0 4.5 3 8 7 8z"/></svg><span>Current Streak</span><strong id="current-streak-number">2</strong></div>
+    <div id="question-text" class="question-text">Question loading...</div>
+
+    <div id="options-container" class="options-grid"></div>
+
+      <div class="game-session-items-wrap" id="game-session-items-wrap" hidden aria-label="Available session consumables">
+        <div class="game-session-items" id="game-session-items"></div>
+      </div>
+
+    <div id="notes-only-container" class="notes-display-card" style="display: none;">
+      <strong>Review Notes:</strong>
+      <div id="notes-only-text"></div>
+    </div>
+
+    <div id="feedback-message" class="feedback-msg" role="status" aria-live="polite"></div>
+    <div id="answer-explanation" class="answer-explanation" aria-live="polite" aria-atomic="true"><strong>Why / Remember</strong><span id="answer-explanation-text"></span></div>
+
+    <div class="quiz-nav-row">
+      <button id="prev-btn" class="btn btn-secondary" style="display: none;" onclick="prevQuestion()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg><span>Prev</span></button>
+      <button id="view-notes-btn" class="btn btn-warning" style="display: none;" onclick="openNotesModal()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg><span>Notes</span></button>
+      <button id="next-btn" class="btn" style="display: none;" onclick="nextQuestion()"> <span>Next</span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6M3 12h12"/></svg></button>
+    </div>
+  </div>
+
+  <!-- FLASHCARDS MODE -->
+  <div id="flashcards-screen" class="screen">
+    <div class="header-box" style="margin-bottom:12px;">
+      <button class="top-action-btn home-btn" onclick="exitFlashcardsMode()" title="Save and return home"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
+      <h3>Flashcards</h3>
+    </div>
+    <div class="flashcard-topline">
+      <div class="flashcard-progress-track" id="flashcard-progress-track" role="progressbar" aria-label="Flashcard progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="flashcard-progress-fill" class="flashcard-progress-fill"></div><div id="flashcard-progress-milestones" class="flashcard-progress-milestones" aria-hidden="true"></div></div>
+      <span id="flashcard-counter" class="flashcard-count" role="status" aria-live="polite" aria-atomic="true">0 of 0</span>
+    </div>
+    <div class="flashcard-stage" id="flashcard-stage">
+      <div id="flashcard-card" class="flashcard-card" role="button" tabindex="0" aria-label="Flashcard question side. Activate to show answer.">
+        <div class="flashcard-face flashcard-front">
+          <div id="flashcard-category" class="flashcard-category"></div>
+          <div id="flashcard-question" class="flashcard-content"></div>
+        </div>
+        <div class="flashcard-face flashcard-back">
+          <div id="flashcard-answer" class="flashcard-content"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="flashcard-complete-screen" class="screen">
+    <div class="flashcard-completion">
+      <h2>Flashcards Completed!</h2>
+      <p style="color:var(--text-muted); line-height:1.5;">You have completed all flashcards!</p>
+      <div class="flashcard-action-row" style="margin-top:22px;">
+        <button class="btn" onclick="restartFlashcards()">Restart</button>
+        <button class="btn btn-secondary" onclick="finishFlashcardsToHome()">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="task-screen" class="screen task-screen">
+    <div class="header-box task-page-header">
+      <button class="top-action-btn task-back-btn" type="button" onclick="showScreen('home-screen')" aria-label="Back to Game Mode">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </button>
+      <h2>Task</h2>
+    </div>
+    <div class="shop-wallet-panel task-wallet-panel" aria-label="AV Coins wallet balance">
+      <img class="shop-wallet-logo" src="assets/av-wallet-logo.png" alt="" aria-hidden="true">
+      <strong class="shop-wallet-value"><span id="task-avcoins-balance">0</span></strong>
+      <span class="shop-wallet-label">AV Coins</span>
+    </div>
+    <div class="task-list">
+      <button class="task-card" id="daily-challenge-card" type="button" onclick="openDailyChallenge()">
+        <span class="task-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3.2 14.7 8l5.3 1-3.7 3.9.6 5.4-4.9-2.3-4.9 2.3.6-5.4L4 9l5.3-1z"/><path d="M8.5 20.5h7"/></svg>
+        </span>
+        <span class="task-card-copy">
+          <span class="task-card-kicker">DAILY TASK</span>
+          <strong>Daily Task Challenge</strong>
+        </span>
+        <span id="daily-challenge-status" class="task-status">Available</span>
+      </button>
+      <button class="task-card" id="daily-reward-card" type="button" onclick="openDailyReward()">
+        <span class="task-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="12" rx="2"/><path d="M12 8v12M3.5 12h17M12 8H8.8a2.3 2.3 0 1 1 2.3-2.3V8Zm0 0h3.2a2.3 2.3 0 1 0-2.3-2.3V8Z"/></svg>
+        </span>
+        <span class="task-card-copy">
+          <span class="task-card-kicker">WEEKLY LOGIN REWARDS</span>
+          <strong>Daily Reward</strong>
+        </span>
+        <span id="daily-reward-entry-status" class="task-status">View</span>
+      </button>
+    </div>
+  </div>
+  <!-- GAME MODE SHOP -->
+  <div id="shop-screen" class="screen game-shop-screen">
+    <div class="shop-ornament shop-ornament-top" aria-hidden="true"></div>
+    <div class="shop-page-header">
+      <button class="shop-back-btn" type="button" onclick="showScreen('home-screen')" aria-label="Back to Game Mode">‹</button>
+      <h2>THE SHOP</h2>
+      <span class="shop-header-spacer" aria-hidden="true"></span>
+    </div>
+    <div class="shop-wallet-panel">
+      <img class="shop-wallet-logo" src="assets/av-wallet-logo.png" alt="" aria-hidden="true">
+      <strong class="shop-wallet-value"><span id="shop-avcoins-balance">0</span></strong>
+      <span class="shop-wallet-label">AV Coins</span>
+    </div>
+    <div class="shop-category-tabs" role="group" aria-label="Shop categories">
+      <button type="button" class="is-active" data-shop-category="powerups" onclick="setShopCategory('powerups')">Power-ups</button>
+      <button type="button" data-shop-category="assist" onclick="setShopCategory('assist')">Assist Items</button>
+      <button type="button" data-shop-category="survival" onclick="setShopCategory('survival')">Survival Items</button><button type="button" data-shop-category="sell" onclick="setShopCategory('sell')">Sell Items</button>
+    </div>
+    <section class="shop-category-panel" data-shop-panel="powerups">
+      <div class="shop-section-heading"><span></span><h3>POWER-UPS</h3><span></span></div>
+      <article class="shop-item-card" data-shop-item="timefreeze">
+        <div class="shop-item-art"><img src="assets/time-freeze.png" alt="Time Freeze"></div>
+        <div class="shop-item-info"><h3>Time Freeze</h3><p>Pause the Game Mode timer for 5 seconds.</p><span class="shop-item-type">CONSUMABLE</span></div>
+        <div class="shop-item-buy"><strong><img src="assets/av-coin-logo.png" alt="" aria-hidden="true"><span>75</span></strong><button type="button" onclick="buyShopItem('timefreeze')">BUY</button></div>
+      </article>
+    </section>
+    <section class="shop-category-panel" data-shop-panel="assist" hidden><div class="shop-coming-soon"><strong>Assist Items</strong><span>COMING SOON</span></div></section>
+    <section class="shop-category-panel" data-shop-panel="survival" hidden><div class="shop-coming-soon"><strong>Survival Items</strong><span>COMING SOON</span></div></section><section class="shop-category-panel" data-shop-panel="sell" hidden><div class="shop-sell-panel"></div></section>
+    <div id="shop-feedback" class="shop-feedback" role="status" aria-live="polite"></div>
+    <div id="shop-confirm-modal" class="shop-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="shop-confirm-title">
+      <div class="shop-modal-card">
+        <div class="shop-modal-emblem"><img src="assets/time-freeze.png" alt=""></div>
+        <div class="shop-modal-kicker">PURCHASE CONFIRMATION</div>
+        <h3 id="shop-confirm-title">Time Freeze</h3>
+        <p>Are you sure you want to purchase this item?</p>
+        <div class="shop-modal-price"><img src="assets/av-coin-logo.png" alt=""><strong>75 AV Coins</strong></div>
+        <div class="shop-modal-actions"><button type="button" class="shop-confirm-yes" onclick="confirmShopPurchase()">YES</button><button type="button" class="shop-confirm-no" onclick="cancelShopPurchase()">NO</button></div>
+      </div>
+    </div>
+    <div id="shop-sale-confirm-modal" class="shop-modal shop-sale-confirm-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="shop-sale-confirm-title">
+      <div class="shop-modal-card shop-sale-confirm-card">
+        <div class="shop-modal-emblem"><img src="assets/av-coin-logo.png" alt=""></div>
+        <div class="shop-modal-kicker">SALE CONFIRMATION</div>
+        <h3 id="shop-sale-confirm-title">Confirm Sale</h3>
+        <p id="shop-sale-confirm-message">Confirm this sale?</p>
+        <div class="shop-modal-actions"><button type="button" class="shop-confirm-yes" onclick="confirmShopSale()">SELL</button><button type="button" class="shop-confirm-no" onclick="cancelShopSale()">CANCEL</button></div>
+      </div>
+    </div>
+    <div id="shop-notice-modal" class="shop-modal shop-notice-modal" aria-hidden="true" role="alertdialog" aria-modal="true" aria-labelledby="shop-notice-title" aria-describedby="shop-notice-message">
+      <div class="shop-modal-card shop-notice-card">
+        <div class="shop-modal-kicker">SHOP NOTICE</div>
+        <h3 id="shop-notice-title">INSUFFICIENT AV COINS</h3>
+        <p id="shop-notice-message">You do not have enough AV Coins to purchase this item.</p>
+        <div class="shop-notice-actions"><button type="button" class="shop-notice-ok" onclick="closeShopNotice()">OKAY</button></div>
+      </div>
+    </div>
+  </div>
+  <!-- GAME MODE: ROYAL TREASURY -->
+  <div id="av-wallet-screen" class="screen game-wallet-screen">
+    <div class="wallet-page-header">
+      <button class="wallet-back-btn" type="button" onclick="closeWalletPage()" aria-label="Back to Game Mode">‹</button>
+      <h2>ROYAL TREASURY</h2>
+      <span class="wallet-header-spacer" aria-hidden="true"></span>
+    </div>
+    <section class="treasury-balance-card" aria-label="Available AV Coins balance">
+      <span class="treasury-kicker">AVAILABLE BALANCE</span>
+      <img src="assets/av-wallet-logo.png" alt="" aria-hidden="true">
+      <strong id="wallet-avcoins-balance">0</strong>
+      <span class="treasury-currency-label">AV COINS</span>
+    </section>
+    <div class="treasury-stat-grid" aria-label="Wallet totals">
+      <div class="treasury-stat-card earned"><span>Total Earned</span><strong><img src="assets/av-coin-logo.png" alt="" aria-hidden="true"><span id="wallet-total-earned">0</span></strong></div>
+      <div class="treasury-stat-card spent"><span>Total Spent</span><strong><img src="assets/av-coin-logo.png" alt="" aria-hidden="true"><span id="wallet-total-spent">0</span></strong></div>
+    </div>
+    <section class="treasury-history-section">
+      <div class="treasury-section-heading"><h3>RECENT TRANSACTIONS</h3><button type="button" onclick="openWalletHistoryPage()">VIEW ALL</button></div>
+      <div id="wallet-recent-transactions" class="treasury-transaction-list" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <!-- GAME MODE: FULL TRANSACTION HISTORY -->
+  <div id="av-wallet-history-screen" class="screen game-wallet-screen wallet-history-screen">
+    <div class="wallet-page-header">
+      <button class="wallet-back-btn" type="button" onclick="backToWalletPage()" aria-label="Back to Royal Treasury">‹</button>
+      <h2>TRANSACTION HISTORY</h2>
+      <span class="wallet-header-spacer" aria-hidden="true"></span>
+    </div>
+    <div class="wallet-history-filters" role="group" aria-label="Filter transactions">
+      <button type="button" class="is-active" data-wallet-filter="all" aria-pressed="true" onclick="setWalletHistoryFilter('all')">ALL</button>
+      <button type="button" data-wallet-filter="earned" aria-pressed="false" onclick="setWalletHistoryFilter('earned')">EARNED</button>
+      <button type="button" data-wallet-filter="spent" aria-pressed="false" onclick="setWalletHistoryFilter('spent')">SPENT</button>
+    </div>
+    <div id="wallet-history-list" class="treasury-transaction-list wallet-full-history-list" aria-live="polite"></div>
+  </div>
+  <div id="daily-reward-screen" class="screen task-screen daily-reward-screen">
+    <div class="header-box task-page-header">
+      <button class="top-action-btn task-back-btn" type="button" onclick="openTaskPage()" aria-label="Back to Tasks">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </button>
+      <h2>Daily Reward</h2>
+    </div>
+    <div id="daily-reward-content" class="daily-reward-content"></div>
+  </div>
+
+  <div id="daily-challenge-screen" class="screen task-screen">
+    <div class="header-box task-page-header">
+      <button class="top-action-btn task-back-btn" type="button" onclick="openTaskPage()" aria-label="Back to Tasks">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </button>
+      <h2>Daily Task Challenge</h2>
+    </div>
+    <div id="daily-challenge-content" class="daily-challenge-content"></div>
+  </div>
+
+
+  <!-- INVENTORY SCREEN -->
+  <div id="inventory-screen" class="screen inventory-screen">
+    <div class="inventory-header">
+      <h2>INVENTORY</h2>
+      <button class="inventory-close-btn" type="button" onclick="closeInventory()" aria-label="Close Inventory">×</button>
+    </div>
+    <div class="inventory-toolbar">
+      <div class="inventory-tabs" role="group" aria-label="Inventory categories">
+        <button type="button" class="inventory-tab is-active" data-inventory-tab="all" aria-pressed="true" onclick="inventorySetTab('all')">All</button>
+        <button type="button" class="inventory-tab" data-inventory-tab="chests" aria-pressed="false" onclick="inventorySetTab('chests')">Chests</button>
+        <button type="button" class="inventory-tab" data-inventory-tab="consumables" aria-pressed="false" onclick="inventorySetTab('consumables')">Consumables</button>
+      </div>
+      <div class="inventory-sort-wrap">
+        <button type="button" class="inventory-sort-trigger" onclick="inventoryToggleSort()" aria-haspopup="true" aria-expanded="false">SORT ▾</button>
+        <div id="inventory-sort-menu" class="inventory-sort-menu" hidden>
+          <button type="button" onclick="inventorySort('default')">Default</button>
+          <button type="button" onclick="inventorySort('type')">Type</button>
+          <button type="button" onclick="inventorySort('quantity')">Quantity</button>
+          <button type="button" onclick="inventorySort('name')">Name</button>
+        </div>
+      </div>
+    </div>
+    <div id="inventory-slot-count" class="inventory-slot-count">0 / 10 slots used</div>
+    <div id="inventory-grid" class="inventory-grid" aria-label="Inventory slots"></div>
+    <div id="inventory-details" class="inventory-details" aria-hidden="true"></div>
+    <div class="inventory-secondary-row">
+      <button type="button" class="inventory-mailbox-open" onclick="inventoryOpenMailbox()">
+        <img class="inventory-mailbox-icon" src="assets/mailbox-icon.png" alt="" aria-hidden="true">
+        Mailbox <span id="mailbox-badge" class="inventory-mail-badge" hidden>0</span>
+      </button>
+      <span class="inventory-slot-count">10 storage slots</span>
+    </div>
+  </div>
+
+  <!-- MAILBOX SCREEN -->
+  <div id="mailbox-panel" class="inventory-mailbox-panel" aria-label="Mailbox">
+    <div class="mailbox-header"><h3>MAILBOX</h3><button type="button" class="mailbox-close" onclick="inventoryCloseMailbox()" aria-label="Close Mailbox">×</button></div>
+    <div class="mailbox-actions"><span id="mailbox-count">0 entries</span><button type="button" class="mailbox-claim-all" onclick="inventoryClaimAllMail()">CLAIM ALL</button></div>
+    <div id="mailbox-grid" class="mailbox-grid"></div>
+  </div>
+
+  <!-- CHEST REWARD STORAGE CHOICE -->
+  <div id="inventory-activate-modal" class="inventory-modal" role="dialog" aria-modal="true" aria-labelledby="inventory-activate-title">
+    <div class="inventory-modal-card">
+      <h3 id="inventory-activate-title">Activate Item</h3>
+      <p id="inventory-activate-description">Choose how many items to activate.</p>
+      <div id="inventory-activate-quantity-wrap" class="inventory-activate-quantity-wrap">
+        <span class="inventory-activate-label">Quantity</span>
+        <div class="inventory-quantity-stepper">
+          <button type="button" class="inventory-quantity-step" onclick="inventoryActivationQuantityAdjust(-1)" aria-label="Decrease quantity">−</button>
+          <span id="inventory-activate-quantity" class="inventory-activate-display" aria-live="polite">1</span>
+          <button type="button" class="inventory-quantity-step" onclick="inventoryActivationQuantityAdjust(1)" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+      <div class="inventory-modal-actions inventory-activate-actions">
+        <button type="button" class="inventory-modal-open" onclick="inventoryCancelActivation()">CANCEL</button>
+        <button type="button" class="inventory-modal-store" onclick="inventoryConfirmActivation()">ACTIVATE</button>
+      </div>
+    </div>
+  </div>
+  <div id="chest-claim-modal" class="inventory-modal" role="dialog" aria-modal="true" aria-labelledby="chest-claim-title">
+    <div class="inventory-modal-card" id="chest-claim-card">
+      <img id="chest-claim-image" src="assets/fixed-chest.png" alt="Chest reward">
+      <h3 id="chest-claim-title">Chest Reward</h3>
+      <div id="chest-claim-rarity" class="inventory-modal-rarity"></div>
+      <p id="chest-claim-quantity">Quantity: 1</p>
+      <div class="inventory-modal-actions">
+        <button type="button" class="inventory-modal-open" onclick="inventoryOpenPendingChest()">OPEN NOW</button>
+        <button type="button" class="inventory-modal-store" onclick="inventoryStorePendingChest()">STORE IN INVENTORY</button>
+      </div>
+      <p style="margin-top:10px;font-size:.68rem;">Chest reward contents are not configured yet. You can safely store the chest for now.</p>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="result-screen" class="screen">
+    <div class="header-box" style="margin-bottom: 6px;">
+      <h2>Review Completed!</h2>
+    </div>
+
+    <div class="result-card-box">
+      <p style="color: var(--text-muted); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px;">Your Result</p>
+      <div id="score-display" class="score-number">0 / 0</div>
+      <p id="percentage-display" style="color: var(--primary); font-weight: 700; margin-top: 2px; font-size: 1rem;"></p>
+    </div>
+
+    <div class="review-stats">
+      <div class="stat-card" role="button" tabindex="0" onclick="openClassicResultList('correct')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openClassicResultList('correct')}"><strong id="result-correct">0</strong><span>Correct</span></div>
+      <div class="stat-card" role="button" tabindex="0" onclick="openClassicResultList('incorrect')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openClassicResultList('incorrect')}"><strong id="result-wrong">0</strong><span>Incorrect</span></div>
+      <div class="stat-card" role="button" tabindex="0" onclick="openClassicResultList('questions')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openClassicResultList('questions')}"><strong id="result-total">0</strong><span>Questions</span></div>
+      <div class="stat-card" id="highest-streak-card" role="button" tabindex="0" onclick="openStreakDashboard('result-screen')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStreakDashboard('result-screen')}" style="display:none"><strong id="result-highest-streak">0</strong><span class="streak-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4.2 0 7-3 7-7 0-3-1.7-5.2-4.2-7.6.1 2.1-.8 3.2-1.8 3.7C13.2 7.8 10.7 4.5 8 2 8.3 6.1 5 9.1 5 14c0 4.5 3 8 7 8z"/></svg>Highest Streak</span></div>
+      <div class="stat-card" id="result-unanswered-card" role="button" tabindex="0" onclick="openClassicResultList('unanswered')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openClassicResultList('unanswered')}" style="display:none;"><strong id="result-unanswered">0</strong><span>Unanswered</span></div>
+    </div>
+    <div id="exam-result-extra" class="exam-result-extra" style="display:none;"></div>
+
+    <div class="actions-group" style="margin-top: 14px;">
+      <button id="exam-review-btn" class="btn btn-outline" style="display:none;" onclick="retryExamSubset('all')">Try Again</button>
+      <button id="retake-wrong-btn" class="btn btn-outline" onclick="retakeIncorrect()">Retake Incorrect Questions</button>
+      <button id="result-home-btn" class="btn btn-secondary" onclick="resetToHome()">Home Screen / Review Again</button>
+    </div>
+  </div>
+
+  <!-- STREAK STATISTICS -->
+  <div id="streak-dashboard-screen" class="screen">
+    <div class="streak-dashboard-header"><button class="top-action-btn" style="position:static;transform:none;flex:0 0 auto;" onclick="closeStreakDashboard()" aria-label="Back">←</button><h2>Streak Statistics</h2></div>
+    <div class="streak-dashboard-main-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4.2 0 7-3 7-7-0-3-1.7-5.2-4.2-7.6.1 2.1-.8 3.2-1.8 3.7C13.2 7.8 10.7 4.5 8 2 8.3 6.1 5 9.1 5 14c0 4.5 3 8 7 8z"/></svg><span style="display:block;color:var(--text-muted);font-size:.82rem;margin-top:7px;">Current Streak</span><strong id="dashboard-current-streak" class="dash-number">0</strong></div>
+    <div class="streak-dashboard-stats"><div class="streak-dashboard-stat"><strong id="dashboard-highest-streak">0</strong><span>Highest Streak</span></div><div class="streak-dashboard-stat"><strong id="dashboard-total-streaks">0</strong><span>Total Streaks</span></div></div>
+    <div class="streak-dashboard-panel"><div class="streak-dashboard-panel-head"><span>This Week</span><span id="dashboard-week-range" style="font-size:.75rem;color:var(--text-muted);font-weight:500;"></span></div><div class="streak-week-grid" id="dashboard-week-grid"></div></div>
+    <div class="streak-dashboard-panel"><div class="streak-archive-head"><button type="button" class="streak-archive-toggle" onclick="toggleStreakArchive()"><span>Archive History</span><span id="streak-archive-chevron"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button><button type="button" id="streak-archive-sort" class="streak-archive-sort" onclick="toggleStreakArchiveSort()" style="display:none" aria-label="Toggle archive sorting" title="Toggle archive sorting"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h12M4 17h8M18 10v10m-3-3 3 3 3-3"/></svg></button></div><div id="streak-archive-list" class="streak-archive-list"></div></div>
+  </div>
+  <div id="streak-archive-detail-screen" class="screen"><div class="streak-dashboard-header"><button class="top-action-btn" style="position:static;transform:none;flex:0 0 auto;" onclick="backToStreakDashboard()" aria-label="Back">←</button><h2 id="streak-archive-detail-title">Week</h2></div><p id="streak-archive-detail-range" style="color:var(--text-muted);margin-top:-8px;"></p><div class="streak-dashboard-panel"><div class="streak-dashboard-panel-head">Highest Streak per Day</div><div id="streak-archive-detail-grid" class="streak-archive-detail-grid"></div></div></div>
+
+  <!-- CLASSIC RESULT QUESTION LIST -->
+  <div id="classic-result-list-screen" class="screen">
+    <div class="header-box" style="display:flex;align-items:center;gap:12px;">
+      <button class="top-action-btn" style="position:static;transform:none;flex:0 0 auto;" onclick="backToClassicResult()" aria-label="Back to results">←</button>
+      <h2 id="classic-result-list-title" style="margin:0;">Questions</h2>
+    </div>
+    <div id="classic-result-list-count" style="color:var(--text-muted);font-weight:650;margin:0 0 12px;"></div>
+    <div id="classic-result-list-container"></div>
+  </div>
+
+</div>
+
+<!-- EXAM REVIEW MODAL -->
+<div id="exam-review-modal" class="modal-overlay" onclick="closeModal(event, 'exam-review-modal')">
+  <div class="custom-modal-card exam-review-card" onclick="event.stopPropagation()">
+    <div class="modal-card-header" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <span id="exam-review-title">Exam Review</span>
+      <div class="exam-review-header-actions">
+        <button id="exam-review-custom-btn" class="exam-review-add-btn" type="button" style="display:none;" onclick="toggleExamReviewItemInCustomSet()" aria-label="Add to Custom Practice Set">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Custom</span>
+        </button>
+        <button class="top-action-btn" style="position:static;transform:none;width:30px;height:30px;" onclick="closeModal(event, 'exam-review-modal')" aria-label="Close review">×</button>
+      </div>
+    </div>
+    <div id="exam-review-list" class="exam-review-list"></div>
+    <button id="exam-review-retry-btn" class="btn btn-outline" style="display:none;" onclick="retryExamSubset('incorrect')">Try Again</button>
+    <div id="exam-review-detail" class="exam-review-detail" style="display:none;"></div>
+    <button id="exam-review-back" class="btn btn-secondary" style="display:none;margin:12px;" onclick="backToExamReviewList()">Back to Review List</button>
+  </div>
+</div>
+
+<!-- CUSTOM SELECTION MODAL -->
+<div id="custom-select-modal" class="modal-overlay" onclick="closeModal(event, 'custom-select-modal')">
+  <div class="custom-modal-card" onclick="event.stopPropagation()">
+    <div class="modal-card-header" id="modal-card-title">Select Option</div>
+    <div id="custom-options-list"></div>
+  </div>
+</div>
+
+<!-- ADD ITEMS TO CUSTOM SET MODAL -->
+<div id="add-items-modal" class="modal-overlay" onclick="closeModal(event, 'add-items-modal')">
+  <div class="custom-modal-card" onclick="event.stopPropagation()" style="max-height: 85vh;">
+    <div class="modal-card-header" style="display: flex; justify-content: space-between; align-items: center;">
+      <span>Select Questions / Notes</span>
+      <button class="top-action-btn" style="position: static; transform: none; width: 30px; height: 30px;" onclick="closeModal(event, 'add-items-modal')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+    </div>
+
+    <div style="padding: 12px; border-bottom: 1px solid var(--border); background: #f8fafc;">
+      <div class="form-group" style="margin-bottom: 8px;">
+        <label>Category</label>
+        <div class="custom-select-trigger" id="cs-category-trigger" onclick="openCustomModal('cs-category')">All Categories</div>
+      </div>
+      <div class="form-group" style="margin-bottom: 0;">
+        <label>Sub-Category</label>
+        <div class="custom-select-trigger disabled" id="cs-subcategory-trigger" onclick="openCustomModal('cs-subcategory')">All Sub-Categories</div>
+      </div>
+    </div>
+
+    <div class="browse-search-wrap reviewer-search-wrap">
+      <input id="custom-answer-search" class="browse-search-input" type="search"
+        placeholder="Search correct answer..." aria-label="Search correct answers"
+        oninput="renderBrowseItemsForCustomSet()">
+      <button class="reviewer-search-clear" type="button" hidden
+        onclick="clearReviewerSearch('custom-answer-search')" aria-label="Clear answer search" title="Clear search">×</button>
+    </div>
+    <div id="browse-items-list" class="terms-list-container" style="padding: 12px; max-height: 45vh;"></div>
+  </div>
+</div>
+
+<!-- CUSTOM ALERT MODAL -->
+<div id="custom-alert-modal" class="modal-overlay" onclick="closeModal(event, 'custom-alert-modal')">
+  <div class="settings-modal-content" onclick="event.stopPropagation()" style="text-align: center;">
+    <h3 style="margin-bottom: 10px; color: #ef4444; font-size: 1.1rem;"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg><span>Notice</span></h3>
+    <p id="custom-alert-msg" style="margin-bottom: 18px; color: var(--text-main); font-weight: 500;"></p>
+    <button class="btn" onclick="closeAlertModal()">OK</button>
+  </div>
+</div>
+
+<!-- CONFIRM CLEAR CUSTOM SET MODAL -->
+<div id="confirm-clear-custom-modal" class="modal-overlay" onclick="closeModal(event, 'confirm-clear-custom-modal')">
+  <div class="settings-modal-content" onclick="event.stopPropagation()" style="text-align: center;">
+    <h3 style="margin-bottom: 10px; color: var(--primary); font-size: 1.1rem;">Clear All Selected Items?</h3>
+    <p style="margin-bottom: 18px; color: var(--text-main); font-weight: 500; line-height: 1.5;">Are you sure you want to remove all items from your Custom Practice Set? This action cannot be undone.</p>
+    <div style="display: flex; gap: 10px; width: 100%;">
+      <button class="btn btn-secondary" style="flex: 1;" onclick="closeModal(event, 'confirm-clear-custom-modal')">Cancel</button>
+      <button class="btn" style="flex: 1; background: #ef4444;" onclick="confirmClearCustomSet()">Yes, Clear All</button>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div id="settings-modal" class="modal-overlay settings-overlay" onclick="closeModal(event, 'settings-modal')">
+  <div class="settings-modal-content settings-premium-card" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title" onclick="event.stopPropagation()">
+    <div class="settings-modal-head">
+      <div class="settings-head-icon" aria-hidden="true">
+        <svg class="settings-gear-icon" viewBox="0 0 24 24" focusable="false">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33h-.1a1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51l-.09-.04a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82v-.1a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08l.04-.09a1.65 1.65 0 0 0-.33-1.82l-.06-.06A2 2 0 1 1 7.08 4l.06.06a1.65 1.65 0 0 0 1.82.33h.1a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1.08 1.51l.09.04a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.1a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1.08z"/>
+        </svg>
+      </div>
+      <div class="settings-head-copy">
+        <h3 id="settings-modal-title">Settings</h3>
+        <p>Personalize your reading experience</p>
+      </div>
+      <button class="settings-close-btn" type="button" onclick="closeSettingsModal()" aria-label="Close settings">&times;</button>
+    </div>
+    <div class="settings-section-label">DISPLAY PREFERENCES</div>
+    <div class="settings-option-row">
+      <div class="settings-option-icon font-icon" aria-hidden="true"><span>Aa</span></div>
+      <div class="settings-option-copy"><strong>Font Style</strong><small>Choose your preferred typeface</small></div>
+      <div class="settings-option-control custom-select-trigger" id="font-trigger" onclick="openCustomModal('font')">Inter</div>
+    </div>
+    <div class="settings-option-row">
+      <div class="settings-option-icon size-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M12 4v16m-4 0h8"/></svg></div>
+      <div class="settings-option-copy"><strong>Font Size</strong><small>Adjust text for comfortable reading</small></div>
+      <div class="settings-option-control custom-select-trigger" id="size-trigger" onclick="openCustomModal('size')">Normal (12px)</div>
+    </div>
+    <div class="settings-section-label" id="review-features-label">REVIEW FEATURES</div>
+    <div class="settings-option-row" id="streak-setting-row">
+      <div class="settings-option-icon" style="background:#eaf0f6"><svg viewBox="0 0 24 24"><path d="M12 22c4.2 0 7-3 7-7 0-3-1.7-5.2-4.2-7.6.1 2.1-.8 3.2-1.8 3.7C13.2 7.8 10.7 4.5 8 2 8.3 6.1 5 9.1 5 14c0 4.5 3 8 7 8z"/></svg></div>
+      <div class="settings-option-copy"><strong>Streak</strong><small>Track consecutive correct answers</small></div>
+      <label class="streak-toggle"><input id="streak-setting-toggle" type="checkbox" onchange="setStreakEnabled(this.checked)"><span></span></label>
+    </div>
+    <button type="button" id="streak-dashboard-link" class="streak-dashboard-link" onclick="openStreakDashboard()">
+      <span class="streak-dashboard-link-inner">
+        <span class="streak-dashboard-link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17M8 15v-4m4 4V7m4 8v-6m4 6V4"/></svg></span>
+        <span class="streak-dashboard-link-copy"><strong>Streak Statistics</strong><small>View your streak progress and records</small></span>
+        <span class="streak-dashboard-link-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+      </span>
+    </button>
+    <div class="settings-section-label security-label">SECURITY</div>
+    <button class="settings-lock-row" type="button" onclick="lockApp()">
+      <span class="settings-lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+      <span class="settings-lock-copy"><strong>Lock App Session</strong><small>Return to the passcode screen</small></span>
+      <svg class="settings-row-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    <button class="settings-done-btn" type="button" onclick="closeSettingsModal()">Done</button>
+  </div>
+</div>
+
+<!-- FLASHCARDS SETUP MODAL -->
+<div id="flashcard-setup-modal" class="modal-overlay" onclick="closeModal(event, 'flashcard-setup-modal')">
+  <div class="settings-modal-content" onclick="event.stopPropagation()">
+    <h3 style="margin-bottom: 16px; color: var(--primary); font-size: 1.15rem;">Flashcards Setup</h3>
+    <div class="form-group">
+      <label>Category</label>
+      <div class="custom-select-trigger" id="flashcard-category-trigger" onclick="openCustomModal('flashcard-category')">All Categories</div>
+    </div>
+    <div class="form-group">
+      <label>Card Order</label>
+      <div class="custom-select-trigger" id="flashcard-order-trigger" onclick="openCustomModal('flashcard-order')">In Order (Sequential)</div>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:18px;">
+      <button class="btn btn-secondary" style="flex:1;" onclick="closeFlashcardSetup()">Back</button>
+      <button class="btn" style="flex:1;" onclick="beginFlashcardsFromSetup()">Start Flashcards</button>
+    </div>
+  </div>
+</div>
+
+<!-- NOTES MODAL -->
+<div id="notes-modal" class="modal-overlay" onclick="closeModal(event, 'notes-modal')">
+  <div class="modal-notes-content" role="dialog" aria-modal="true" aria-labelledby="reviewer-notes-title" onclick="event.stopPropagation()">
+    <div class="notes-modal-heading">
+      <div class="notes-modal-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></div>
+      <div class="notes-modal-title-wrap">
+        <span class="notes-modal-kicker">STUDY REFERENCE</span>
+        <h3 id="reviewer-notes-title">Reviewer Notes</h3>
+      </div>
+      <button class="notes-modal-dismiss" type="button" onclick="closeNotesModal()" aria-label="Close reviewer notes"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+    </div>
+    <div class="notes-modal-divider"></div>
+    <div class="modal-notes-body">
+      <div id="modal-notes-text"></div>
+    </div>
+    <button class="notes-close-btn" type="button" onclick="closeNotesModal()">Close Notes</button>
+  </div>
+</div>
+
+<!-- NOTES COMPLETED PROMPT MODAL -->
+<div id="notes-completed-modal" class="modal-overlay" onclick="closeModal(event, 'notes-completed-modal')">
+  <div class="settings-modal-content" onclick="event.stopPropagation()" style="text-align: center;">
+    <h3 style="margin-bottom: 10px; color: var(--primary); font-size: 1.2rem;"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h6"/></svg><span>Notes Review Completed</span></h3>
+    <p style="margin-bottom: 18px; color: var(--text-main); font-weight: 500; line-height: 1.5;">You have finished reading all the notes in this category.</p>
+    <div style="display: flex; flex-direction: column; gap: 8px; width: 100%;">
+      <button class="btn" onclick="closeModal(event, 'notes-completed-modal'); startQuiz(false);">Review Again</button>
+      <button class="btn btn-secondary" onclick="closeModal(event, 'notes-completed-modal'); resetToHome();">Back to Home Screen</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE SAVED PROGRESS MODAL -->
+<div id="delete-progress-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="delete-progress-title">
+  <div class="custom-modal-card" style="padding:22px;">
+    <h3 id="delete-progress-title" style="margin-bottom:10px;color:var(--navy);">Delete saved review progress?</h3>
+    <p style="line-height:1.55;color:var(--text-muted);margin-bottom:18px;">
+      Start Review will begin again at Question 1.
+    </p>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-secondary" style="flex:1;" onclick="cancelDeleteSavedProgress()">Cancel</button>
+      <button class="btn btn-danger" style="flex:1;" onclick="deleteSavedProgressConfirmed()">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="questions.js"></script>
+
+<script src="js/rarity-config.js"></script>
+<script src="js/rarity.js"></script>
+<script src="js/app.js"></script>
+<script src="js/wallet.js"></script>
+<script src="js/inventory.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/game-mode-atmosphere.js"></script>
+
+<link rel="stylesheet" id="recall-mode-styles" href="css/recall-mode.css">
+<script id="recall-mode-implementation" src="js/recall-mode.js"></script>
+
+<link rel="stylesheet" href="css/visual-refresh.css">
+<link rel="stylesheet" href="css/game-mode-identity.css">
+<link rel="stylesheet" href="css/shop.css" data-shop-theme-override>
+<link rel="stylesheet" href="css/game-mode-tasks.css">
+<link rel="stylesheet" href="css/game-mode-home.css">
+<link rel="stylesheet" href="css/game-mode-atmosphere.css">
+<link rel="stylesheet" href="css/game-mode-wallet.css">
+<link rel="stylesheet" href="css/rarity.css">
+<link rel="stylesheet" href="css/game-mode-final-polish.css">
+
+</body>
+</html>
