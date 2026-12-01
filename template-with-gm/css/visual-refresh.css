@@ -1,0 +1,2496 @@
+
+/* Additional visual refresh for the existing reviewer screens.
+   This stylesheet changes presentation only. It does not change visibility,
+   navigation, event handlers, IDs, data, timers, scoring, or interaction logic. */
+:root {
+  --review-navy: #193454;
+  --review-navy-deep: #102842;
+  --review-blue: #365f88;
+  --review-ink: #20364e;
+  --review-muted: #718399;
+  --review-line: #dce5ee;
+  --review-soft: #f4f7fb;
+  --review-soft-blue: #edf3f9;
+}
+
+/* Shared secondary-screen headers */
+#quiz-screen > .header-box,
+#review-only-screen > .header-box,
+#term-detail-screen > .header-box,
+#custom-set-screen > .header-box,
+#flashcards-screen > .header-box,
+#result-screen > .header-box,
+#classic-result-list-screen > .header-box,
+.streak-dashboard-header {
+  min-height: 54px;
+  margin-bottom: 17px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(115deg, var(--review-navy-deep), #244d76);
+  box-shadow: 0 7px 18px rgba(16, 40, 66, .12);
+}
+
+#quiz-screen > .header-box h3,
+#review-only-screen > .header-box h3,
+#term-detail-screen > .header-box h3,
+#custom-set-screen > .header-box h3,
+#flashcards-screen > .header-box h3,
+#result-screen > .header-box h2,
+#classic-result-list-screen > .header-box h2,
+.streak-dashboard-header h2 {
+  color: #fff !important;
+  font-size: 1.04rem;
+  font-weight: 800;
+  letter-spacing: -.015em;
+  line-height: 1.25;
+}
+
+#quiz-screen > .header-box h3,
+#review-only-screen > .header-box h3,
+#term-detail-screen > .header-box h3,
+#custom-set-screen > .header-box h3,
+#flashcards-screen > .header-box h3 {
+  margin: 0 43px;
+  text-align: center;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+#result-screen > .header-box h2,
+#classic-result-list-screen > .header-box h2,
+.streak-dashboard-header h2 {
+  margin: 0;
+  text-align: center;
+}
+
+#quiz-screen > .header-box .top-action-btn,
+#review-only-screen > .header-box .top-action-btn,
+#term-detail-screen > .header-box .top-action-btn,
+#custom-set-screen > .header-box .top-action-btn,
+#flashcards-screen > .header-box .top-action-btn,
+#classic-result-list-screen > .header-box .top-action-btn,
+.streak-dashboard-header .top-action-btn {
+  color: #fff;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+#quiz-screen > .header-box .top-action-btn:hover,
+#review-only-screen > .header-box .top-action-btn:hover,
+#term-detail-screen > .header-box .top-action-btn:hover,
+#custom-set-screen > .header-box .top-action-btn:hover,
+#flashcards-screen > .header-box .top-action-btn:hover,
+#classic-result-list-screen > .header-box .top-action-btn:hover,
+.streak-dashboard-header .top-action-btn:hover {
+  color: #fff;
+  background: rgba(255,255,255,.2);
+  border-color: rgba(255,255,255,.36);
+}
+
+/* A. Quiz / Review Session */
+#quiz-screen {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+#quiz-screen .exam-timer-panel {
+  margin: 0 0 13px;
+  padding: 12px 15px;
+  border: 1px solid #d9e4ef;
+  border-left: 4px solid var(--review-navy);
+  border-radius: 13px;
+  background: linear-gradient(110deg, #f0f5fa, #fff);
+  color: var(--review-navy);
+}
+
+#quiz-screen #exam-timer-caption {
+  color: #6d8299;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+#quiz-screen #exam-timer-display {
+  color: var(--review-navy);
+  font-size: 1.35rem;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+#quiz-screen .progress-container {
+  height: 8px;
+  margin: 0 0 13px;
+  border-radius: 99px;
+  background: #e8edf3;
+}
+
+#quiz-screen .progress-bar {
+  border-radius: inherit;
+  background: linear-gradient(90deg, #193454, #6385a9);
+}
+
+#quiz-screen .quiz-info-row {
+  min-height: 32px;
+  margin: 0 0 11px;
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+}
+
+
+#quiz-screen .question-tracker {
+  color: #405873;
+  font-size: .84rem;
+  font-weight: 800;
+}
+#quiz-screen .question-tracker.category-toggle-enabled {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#quiz-screen .question-tracker.category-toggle-enabled:active { opacity: .72; }
+
+#quiz-screen #add-current-custom-btn {
+  min-height: 34px;
+  padding: 7px 11px;
+  border: 1px solid #cfdae7;
+  border-radius: 999px;
+  background: #f1f5fa;
+  color: #294968;
+  font-size: .76rem;
+  font-weight: 800;
+  box-shadow: none;
+}
+
+#quiz-screen .category-badge {
+  margin: 0 0 10px;
+  padding: 6px 11px;
+  border: 1px solid #d8e3ef;
+  border-radius: 999px;
+  background: #edf3f9;
+  color: #274868;
+  font-size: .73rem;
+  font-weight: 800;
+  letter-spacing: .025em;
+}
+
+#quiz-screen .streak-counter {
+  margin: 2px auto 12px;
+  padding: 8px 13px;
+  border: 1px solid #d7e2ee;
+  border-radius: 999px;
+  background: #eef4fa;
+  color: #294968;
+}
+
+#quiz-screen #question-text {
+  margin: 3px 0 15px;
+  padding: clamp(17px, 3vw, 25px);
+  border: 1px solid #e0e7ef;
+  border-left: 4px solid var(--review-navy);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #fff, #f8fafd);
+  box-shadow: 0 5px 16px rgba(16,40,66,.045);
+  color: #172b43;
+  font-size: clamp(1.05rem, 1.65vw, 1.3rem);
+  line-height: 1.55;
+}
+
+#quiz-screen #options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0 0 12px;
+}
+
+#quiz-screen #options-container .option-btn {
+  min-height: 51px;
+  padding: 13px 15px;
+  border: 1px solid #dce5ef;
+  border-radius: 13px;
+  background: #fff;
+  color: #263c54;
+  font-size: .94rem;
+  line-height: 1.45;
+  text-align: left;
+  box-shadow: 0 2px 6px rgba(16,40,66,.025);
+}
+
+#quiz-screen #options-container .option-btn:hover:not(:disabled) {
+  border-color: #9bb1ca;
+  background: #f5f8fc;
+}
+
+#quiz-screen #options-container .option-btn.correct {
+  background: #eaf6f0 !important;
+  border-color: #3a9874 !important;
+  color: #126347 !important;
+}
+
+#quiz-screen #options-container .option-btn.incorrect {
+  background: #fbefef !important;
+  border-color: #cf7478 !important;
+  color: #9d3038 !important;
+}
+
+#quiz-screen .notes-display-card {
+  margin: 7px 0 12px;
+  padding: 15px;
+  border: 1px solid #e5dcbf;
+  border-radius: 13px;
+  background: #faf7ed;
+  color: #59491f;
+  line-height: 1.65;
+}
+
+#quiz-screen .answer-explanation {
+  margin: 8px 0 12px;
+  padding: 14px 15px;
+  border: 1px solid #dce5ee;
+  border-radius: 13px;
+  background: #f3f7fb;
+  color: #344a61;
+  line-height: 1.6;
+}
+
+#quiz-screen .answer-explanation strong { color: var(--review-navy); }
+#quiz-screen .quiz-nav-row { gap: 10px; margin-top: 16px; padding-top: 3px; }
+#quiz-screen .quiz-nav-row .btn { min-height: 48px; border-radius: 12px; font-weight: 750; }
+
+/* Recall mode uses the existing dynamically-created panel and state classes. */
+#quiz-screen.recall-mode-active #question-text {
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid #dce5ee;
+  border-left: 4px solid var(--review-navy);
+  border-radius: 15px;
+  background: #fff;
+}
+#quiz-screen.recall-mode-active #recall-panel { gap: 13px; }
+#quiz-screen.recall-mode-active .recall-answer-card,
+#quiz-screen.recall-mode-active .recall-review-answer {
+  border-color: #dce5ee;
+  border-radius: 14px;
+  background: #f5f8fb;
+  color: #29435e;
+}
+#quiz-screen.recall-mode-active .recall-answer-label,
+#quiz-screen.recall-mode-active .recall-review-answer .answer-label { color: #365f88; }
+#quiz-screen.recall-mode-active .recall-rating-btn { border-radius: 12px; }
+
+/* B. Results screen */
+#result-screen {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+#result-screen > .header-box { justify-content: center; text-align: center; }
+
+#result-screen .result-card-box {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 15px;
+  padding: clamp(23px, 4vw, 34px) 18px;
+  border: 1px solid #24496f;
+  border-radius: 20px;
+  background: radial-gradient(circle at 90% 12%, rgba(255,255,255,.14), transparent 30%),
+              linear-gradient(135deg, #102b4d 0%, #193f68 68%, #284f77 100%);
+  box-shadow: 0 12px 27px rgba(16,40,66,.16);
+  color: #fff;
+}
+
+#result-screen .result-card-box p:first-child {
+  color: #d3dfeb !important;
+  font-size: .72rem !important;
+  letter-spacing: .13em !important;
+}
+
+#result-screen .score-number {
+  margin: 9px 0 2px;
+  color: #fff !important;
+  font-size: clamp(2.8rem, 7vw, 4rem);
+  line-height: 1.05;
+  font-weight: 850;
+  letter-spacing: -.055em;
+}
+
+#result-screen #percentage-display {
+  color: #e0ebf7 !important;
+  font-size: 1.05rem !important;
+  font-weight: 750;
+}
+
+#result-screen .review-stats { gap: 10px; margin: 0 0 17px; }
+#result-screen .stat-card {
+  min-width: 0;
+  padding: 15px 8px;
+  border: 1px solid #e0e7ef;
+  border-radius: 14px;
+  background: #f7f9fc;
+  text-align: center;
+}
+#result-screen .stat-card strong { color: var(--review-navy); font-size: 1.5rem; line-height: 1.2; }
+#result-screen .stat-card span { color: #687d94; font-size: .75rem; font-weight: 700; }
+#result-screen .stat-card[role="button"]:hover { border-color: #b8c9dc; box-shadow: 0 5px 14px rgba(25,52,84,.07); }
+
+#result-screen .actions-group {
+  gap: 10px;
+  margin-top: 3px !important;
+  padding-top: 0;
+}
+#result-screen .actions-group .btn {
+  min-height: 49px;
+  border-radius: 12px;
+  white-space: normal;
+  line-height: 1.35;
+  box-shadow: none;
+}
+#result-screen .actions-group .btn-outline {
+  color: var(--review-navy);
+  background: #edf3f9;
+  border: 1px solid #cad8e7;
+}
+#result-screen .actions-group .btn-secondary {
+  color: #fff;
+  background: var(--review-navy);
+  border: 1px solid var(--review-navy);
+}
+#result-screen #result-home-btn {
+  grid-column: 1 / -1;
+  width: calc(100% - 16px);
+  justify-self: center;
+}
+#result-screen #exam-result-extra {
+  margin: 0 0 12px;
+  padding: 14px;
+  border: 1px solid #dce5ee;
+  border-radius: 13px;
+  background: #f5f8fb;
+}
+
+/* Recall results are created dynamically, so style their existing classes. */
+#recall-results-screen .recall-screen-heading h2 { color: var(--review-navy); }
+#recall-results-screen .recall-result-tile {
+  border-color: #dce5ee;
+  border-radius: 15px;
+  background: #f5f8fb;
+}
+#recall-results-screen .recall-result-tile strong { color: var(--review-navy); }
+#recall-results-screen .recall-result-actions .btn { min-height: 48px; border-radius: 12px; }
+#recall-results-screen .recall-retry-btn { color: #9d3038 !important; }
+
+/* Classic result question list */
+#classic-result-list-screen { width: 100%; max-width: 900px; margin: 0 auto; }
+#classic-result-list-screen #classic-result-list-container { gap: 10px; }
+#classic-result-list-screen .classic-result-question-card {
+  padding: 15px;
+  border: 1px solid #dce5ee;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(16,40,66,.035);
+}
+
+/* C. Review Notes Index */
+#review-only-screen { width: 100%; max-width: 900px; margin: 0 auto; gap: 9px; }
+#review-only-screen > .header-box { margin-bottom: 8px; }
+#review-only-screen .form-group { margin-bottom: 5px !important; }
+#review-only-screen .form-group label {
+  margin-bottom: 7px;
+  color: #617991;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+#review-only-screen .custom-select-trigger {
+  min-height: 45px;
+  border: 1px solid #dce5ee;
+  border-radius: 12px;
+  background: #f5f8fc;
+  color: var(--review-navy);
+  font-size: .88rem;
+}
+#review-only-screen .browse-search-wrap { padding: 4px 0 6px !important; }
+#review-only-screen #ro-search {
+  min-height: 47px;
+  padding: 11px 15px;
+  border: 1px solid #d7e2ed;
+  border-radius: 14px;
+  background: #f7f9fc;
+  color: var(--review-navy);
+}
+#review-only-screen #ro-search:focus {
+  border-color: #8da8c5;
+  box-shadow: 0 0 0 3px rgba(61,104,148,.10);
+}
+#review-only-screen #terms-list-container { gap: 8px; margin-top: 5px; padding-bottom: 8px; }
+#review-only-screen #terms-list-container .term-card {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #dfe7ef;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(16,40,66,.035);
+}
+#review-only-screen #terms-list-container .term-card:hover {
+  border-color: #b8c9dc;
+  background: #f8fafd;
+}
+#review-only-screen #terms-list-container .term-card-title {
+  color: #1e344d;
+  font-size: .94rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+#review-only-screen #terms-list-container .term-card-badge {
+  border: 1px solid #e0e8f1;
+  border-radius: 999px;
+  background: #f0f5fa;
+  color: #627b96;
+  font-size: .67rem;
+  font-weight: 750;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+
+/* E. Term Detail / Notes reading */
+#term-detail-screen { width: 100%; max-width: 900px; margin: 0 auto; min-height: 0; }
+#term-detail-screen > .header-box { margin-bottom: 13px; }
+#term-detail-screen #term-detail-category-badge {
+  align-self: flex-start;
+  margin: 0 0 12px;
+  padding: 6px 11px;
+  border: 1px solid #d8e3ef;
+  border-radius: 999px;
+  background: #edf3f9;
+  color: #395a7b;
+  font-size: .72rem;
+  line-height: 1.35;
+}
+#term-detail-screen .full-notes-body {
+  min-height: 180px;
+  padding: clamp(17px, 3vw, 25px);
+  border: 1px solid #e1e8f0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(16,40,66,.045);
+  color: #31465d;
+  line-height: 1.72;
+}
+#term-detail-screen #term-detail-text {
+  min-width: 0;
+  color: #31465d;
+  font-size: .98rem;
+  line-height: 1.72;
+  overflow-wrap: anywhere;
+}
+#term-detail-screen #term-detail-text h1,
+#term-detail-screen #term-detail-text h2,
+#term-detail-screen #term-detail-text h3,
+#term-detail-screen #term-detail-text h4 {
+  margin: 1.2em 0 .55em;
+  color: var(--review-navy);
+  font-weight: 800;
+  line-height: 1.3;
+}
+#term-detail-screen #term-detail-text h1 { font-size: 1.35rem; }
+#term-detail-screen #term-detail-text h2 { font-size: 1.2rem; }
+#term-detail-screen #term-detail-text h3 { font-size: 1.06rem; }
+#term-detail-screen #term-detail-text p { margin: .6em 0; }
+#term-detail-screen #term-detail-text strong,
+#term-detail-screen #term-detail-text b { color: #1c3e60; }
+#term-detail-screen #term-detail-text ul,
+#term-detail-screen #term-detail-text ol { padding-left: 1.45em; margin: .65em 0; }
+#term-detail-screen #term-detail-text li { margin: .28em 0; }
+#term-detail-screen #term-detail-text blockquote {
+  margin: 1em 0;
+  padding: 11px 14px;
+  border-left: 3px solid #55799d;
+  border-radius: 0 10px 10px 0;
+  background: #f2f6fa;
+  color: #455d76;
+}
+#term-detail-screen #term-detail-text table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  color: #263d55;
+  font-size: .88em;
+  line-height: 1.5;
+}
+#term-detail-screen #term-detail-text th {
+  background: var(--review-navy);
+  color: #fff;
+  font-weight: 750;
+}
+#term-detail-screen #term-detail-text th,
+#term-detail-screen #term-detail-text td {
+  padding: 9px 8px;
+  border: 1px solid #d7e1eb;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+#term-detail-screen #term-detail-text tr:nth-child(even) td { background: #f5f8fb; }
+#term-detail-screen > .btn {
+  min-height: 48px;
+  margin-top: 13px !important;
+  border-radius: 12px;
+  font-weight: 750;
+}
+
+/* D. Flashcards — keep the existing flip transform and card state classes intact. */
+#flashcards-screen { width: 100%; max-width: 900px; margin: 0 auto; }
+#flashcards-screen > .header-box { margin-bottom: 14px !important; }
+#flashcards-screen .flashcard-topline { gap: 13px; margin: 0 0 15px; padding: 0 2px; }
+#flashcards-screen .flashcard-progress-track { height: 9px; background: #e7edf4; box-shadow: inset 0 1px 2px rgba(16,40,66,.07); }
+#flashcards-screen .flashcard-progress-fill { background: linear-gradient(90deg, #193454, #6385a9); }
+#flashcards-screen .flashcard-count {
+  color: #516a84;
+  font-size: .82rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+#flashcards-screen .flashcard-stage { min-height: min(62vh, 680px); }
+#flashcards-screen .flashcard-card {
+  min-height: min(62vh, 680px);
+  border: 1px solid #d5e0eb;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 16px 35px rgba(16,40,66,.10);
+}
+#flashcards-screen .flashcard-face { padding: clamp(23px, 4vw, 35px); border-radius: 21px; }
+#flashcards-screen .flashcard-front {
+  border-top: 5px solid var(--review-navy);
+  background: linear-gradient(150deg, #fff 0%, #f4f8fc 100%);
+}
+#flashcards-screen .flashcard-back {
+  border-top: 5px solid #8da9c6;
+  background: linear-gradient(145deg, #193454 0%, #294b70 100%);
+}
+#flashcards-screen .flashcard-category {
+  margin-bottom: 20px;
+  color: #3b5e81;
+  letter-spacing: .1em;
+}
+#flashcards-screen .flashcard-content {
+  color: #223b55;
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  line-height: 1.7;
+}
+#flashcards-screen .flashcard-back .flashcard-content,
+#flashcards-screen .flashcard-back .flashcard-content strong { color: #fff; }
+#flashcards-screen .flashcard-settings-btn { border-color: #d4dfeb; background: #f4f7fa; color: var(--review-navy); }
+#flashcard-complete-screen .flashcard-completion {
+  margin: auto 0;
+  padding: clamp(28px, 5vh, 48px) 18px;
+  border: 1px solid #dce5ee;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fff, #f3f7fb);
+  box-shadow: 0 12px 28px rgba(16,40,66,.07);
+}
+#flashcard-complete-screen .flashcard-completion h2 {
+  color: var(--review-navy);
+  font-size: 1.55rem;
+  font-weight: 850;
+}
+#flashcard-complete-screen .flashcard-action-row .btn { min-height: 48px; border-radius: 12px; }
+
+/* F. Streak statistics and archive */
+#streak-dashboard-screen,
+#streak-archive-detail-screen { width: 100%; max-width: 900px; margin: 0 auto; gap: 13px; }
+.streak-dashboard-header { min-height: 55px; margin-bottom: 4px; padding: 10px 13px; }
+.streak-dashboard-header h2 { text-align: left; }
+.streak-dashboard-main-card {
+  padding: 27px 18px;
+  border: 1px solid #274d73;
+  border-radius: 19px;
+  background: radial-gradient(circle at 90% 12%, rgba(255,255,255,.14), transparent 30%),
+              linear-gradient(135deg, #102b4d, #244d76);
+  color: #fff;
+  box-shadow: 0 12px 26px rgba(16,40,66,.14);
+}
+.streak-dashboard-main-card svg { color: #fff; }
+.streak-dashboard-main-card span { color: #d2dfec !important; }
+.streak-dashboard-main-card .dash-number {
+  color: #fff;
+  font-size: clamp(2.2rem, 6vw, 3rem);
+  font-weight: 850;
+  line-height: 1.1;
+}
+.streak-dashboard-stats { gap: 10px; margin: 0; }
+.streak-dashboard-stat {
+  padding: 17px 10px;
+  border: 1px solid #dce5ee;
+  border-radius: 14px;
+  background: #f7f9fc;
+}
+.streak-dashboard-stat strong { color: var(--review-navy); font-size: 1.55rem; }
+.streak-dashboard-stat span { color: #6a7e94; font-size: .75rem; font-weight: 700; }
+.streak-dashboard-panel {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #dfe7ef;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(16,40,66,.035);
+}
+.streak-dashboard-panel-head { margin-bottom: 13px; color: var(--review-navy); }
+.streak-week-grid { gap: 6px; }
+.streak-week-day-label { color: #73869a; font-weight: 700; }
+.streak-week-day-value {
+  min-height: 40px;
+  padding: 10px 2px;
+  border-radius: 10px;
+  background: #eaf1f8;
+  color: #294968;
+  font-weight: 800;
+}
+.streak-week-day-value.empty { background: #f4f6f8; color: #a0acb9; }
+.streak-archive-toggle { color: var(--review-navy); font-size: .94rem; }
+.streak-archive-week {
+  padding: 13px 14px;
+  border: 1px solid #dfe7ef;
+  border-radius: 12px;
+  background: #f8fafd;
+  color: #29435e;
+}
+
+/* G. Settings modal — preserve all existing controls and toggle behavior. */
+#settings-modal .settings-premium-card {
+  border-color: #d8e3ee;
+  border-radius: 21px;
+  background: #fff;
+  box-shadow: 0 25px 65px rgba(10,26,43,.22);
+}
+#settings-modal .settings-modal-head {
+  background: linear-gradient(135deg, #edf3f9, #fff);
+  border-bottom-color: #dce5ee;
+}
+#settings-modal .settings-head-icon { border-radius: 14px; }
+#settings-modal .settings-head-copy h3 { color: var(--review-navy); }
+#settings-modal .settings-section-label { color: #6b8198; }
+#settings-modal .settings-option-row { border-bottom-color: #edf1f5; }
+#settings-modal .settings-option-icon,
+#settings-modal .settings-lock-icon {
+  border-radius: 12px;
+  background: #edf3f9;
+  color: var(--review-navy);
+}
+#settings-modal .settings-option-control {
+  border-color: #d7e2ed;
+  border-radius: 10px;
+  background-color: #f5f8fc;
+  color: var(--review-navy);
+}
+#settings-modal .settings-lock-row {
+  border-color: #dce5ee;
+  border-radius: 13px;
+  background: #f6f9fc;
+}
+#settings-modal .settings-done-btn {
+  min-height: 48px;
+  border-radius: 12px;
+  background: var(--review-navy);
+}
+
+/* H. Custom Practice Set and its existing item-picker */
+#custom-set-screen { width: 100%; max-width: 900px; margin: 0 auto; }
+#custom-set-screen > .header-box { margin-bottom: 17px; }
+#custom-set-screen #custom-items-container {
+  min-height: 180px;
+  max-height: none;
+  gap: 8px;
+  margin: 3px 0 13px;
+  padding: 11px;
+  border: 1px solid #e0e7ef;
+  border-radius: 16px;
+  background: #f7f9fc;
+}
+#custom-set-screen #custom-items-container .term-card {
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid #e0e7ef;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(16,40,66,.03);
+}
+#custom-set-screen #custom-items-container .term-card-title {
+  min-width: 0;
+  color: #203a55;
+  font-size: .9rem;
+  font-weight: 750;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+#custom-set-screen .add-to-custom-btn {
+  min-height: 38px;
+  padding: 8px 13px;
+  border: 1px solid #cbd9e7;
+  border-radius: 999px;
+  background: #edf3f9;
+  color: var(--review-navy);
+  font-size: .82rem;
+  font-weight: 800;
+}
+#custom-set-screen .custom-item-action-btn {
+  width: 35px;
+  height: 35px;
+  flex: 0 0 35px;
+  border-radius: 10px;
+  background: #f4f7fa;
+}
+#custom-set-screen .custom-item-action-btn.remove-btn {
+  color: #a43f48;
+  border-color: #e8c8cb;
+  background: #fff7f7;
+}
+#custom-set-screen > div[style*="display: flex"]:last-child .btn {
+  min-height: 49px;
+  border-radius: 12px;
+  font-weight: 800;
+}
+#custom-set-screen > div[style*="display: flex"]:last-child .btn-secondary {
+  background: #edf2f7;
+  color: #314b66;
+  border: 1px solid #d7e0e9;
+  box-shadow: none;
+}
+#custom-set-screen > div[style*="display: flex"]:last-child .btn:not(.btn-secondary) {
+  background: var(--review-navy);
+  border-color: var(--review-navy);
+}
+#add-items-modal .custom-modal-card {
+  border: 1px solid #dce5ee;
+  border-radius: 18px;
+}
+#add-items-modal .modal-card-header {
+  color: #fff;
+  background: linear-gradient(115deg, #102b4d, #244d76);
+  border-bottom: 0;
+}
+#add-items-modal .browse-search-input {
+  border: 1px solid #d8e3ee;
+  border-radius: 12px;
+  background: #f6f9fc;
+}
+#add-items-modal .term-card {
+  border: 1px solid #e0e7ef;
+  border-radius: 11px;
+  background: #fff;
+}
+
+/* Related notes modal typography, keeping its open/close behavior untouched. */
+#notes-modal .modal-notes-content {
+  border: 1px solid #dce5ee;
+  border-radius: 19px;
+  background: #fff;
+}
+#notes-modal .notes-modal-heading { color: var(--review-navy); }
+#notes-modal .notes-modal-icon { background: #edf3f9; color: var(--review-navy); }
+#notes-modal .modal-notes-body {
+  color: #31465d;
+  line-height: 1.7;
+}
+#notes-modal .notes-close-btn { border-radius: 12px; background: var(--review-navy); }
+
+/* Mobile refinements; no screen visibility or interaction rules are overridden. */
+@media (max-width: 600px) {
+  #quiz-screen,
+  #result-screen,
+  #review-only-screen,
+  #term-detail-screen,
+  #flashcards-screen,
+  #custom-set-screen,
+  #streak-dashboard-screen,
+  #streak-archive-detail-screen,
+  #classic-result-list-screen {
+    max-width: 100%;
+  }
+
+  #quiz-screen > .header-box,
+  #review-only-screen > .header-box,
+  #term-detail-screen > .header-box,
+  #custom-set-screen > .header-box,
+  #flashcards-screen > .header-box,
+  #result-screen > .header-box,
+  #classic-result-list-screen > .header-box,
+  .streak-dashboard-header { border-radius: 12px; }
+
+  #result-screen .review-stats { gap: 8px; }
+  #result-screen .stat-card { padding: 13px 6px; }
+  #result-screen .stat-card strong { font-size: 1.3rem; }
+  #result-screen .actions-group { grid-template-columns: 1fr; gap: 9px; }
+
+  #flashcards-screen .flashcard-stage,
+  #flashcards-screen .flashcard-card { min-height: 60vh; }
+  #flashcards-screen .flashcard-face { padding: 22px 17px; }
+
+  #term-detail-screen .full-notes-body { padding: 15px; }
+  #term-detail-screen #term-detail-text table {
+    max-width: 100%;
+  }
+
+  #custom-set-screen #custom-items-container { padding: 9px; }
+  #streak-dashboard-screen .streak-week-grid { gap: 4px; }
+}
+
+@media (max-width: 899px) {
+  .screen#home-screen.active {
+    display: flex;
+    flex-direction: column;
+    align-content: stretch;
+  }
+  #home-screen .app-watermark {
+    margin-top: auto;
+  }
+}
+
+@media (min-width: 601px) {
+  #review-only-screen #terms-list-container .term-card { height: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #quiz-screen *, #result-screen *, #review-only-screen *, #term-detail-screen *,
+  #flashcards-screen *, #custom-set-screen *, #streak-dashboard-screen *,
+  #streak-archive-detail-screen *, #settings-modal *, #notes-modal * {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+/* Final polish: the approved #1 Subtle Wave footer and an inset back/home button. */
+#home-screen .app-watermark {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: calc(100% + 32px);
+  min-height: 98px;
+  margin: auto -16px -18px !important;
+  padding: 58px 10px 17px;
+  overflow: hidden;
+  color: #7d8fa5;
+  font-size: .76rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: .09em;
+  text-align: center;
+  background: transparent;
+  flex-shrink: 0;
+}
+#home-screen .app-watermark::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDQwIDEyMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CjxwYXRoIGQ9Ik0wIDM5IEMxODUgMTQgMzQ1IDE0IDUyMCAzMCBDNzI1IDQ5IDg3NSA2NSAxMDY1IDQ3IEMxMjIwIDMxIDEzMzAgMTUgMTQ0MCAzMCBMMTQ0MCAxMjAgTDAgMTIwIFoiIGZpbGw9IiNGMUY2RkMiLz4KPHBhdGggZD0iTTAgNjUgQzE5MCAzOSAzNjUgMzkgNTYwIDU1IEM3NjUgNzIgOTUwIDg0IDExMzAgNjIgQzEyNzAgNDUgMTM2MCA0MyAxNDQwIDU1IEwxNDQwIDEyMCBMMCAxMjAgWiIgZmlsbD0iI0UyRUJGNiIgZmlsbC1vcGFjaXR5PSIuNTIiLz4KPC9zdmc+");
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+#home-screen .app-watermark::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0) 36%, rgba(226,235,246,.10) 100%);
+  pointer-events: none;
+}
+
+/* Give the home/back icon room from the edge of its navy header. */
+.header-box > .home-btn {
+  left: 12px;
+}
+#quiz-screen > .header-box > .home-btn,
+#review-only-screen > .header-box > .home-btn,
+#term-detail-screen > .header-box > .home-btn,
+#custom-set-screen > .header-box > .home-btn,
+#flashcards-screen > .header-box > .home-btn {
+  left: 12px;
+}
+#quiz-screen > .header-box h3,
+#review-only-screen > .header-box h3,
+#term-detail-screen > .header-box h3,
+#custom-set-screen > .header-box h3,
+#flashcards-screen > .header-box h3 {
+  margin-left: 56px !important;
+  margin-right: 56px !important;
+}
+@media (max-width: 600px) {
+  #home-screen .app-watermark {
+    min-height: 98px;
+    margin: auto -16px -18px !important;
+    padding: 58px 10px 17px;
+  }
+}
+
+
+/* UX update 1–3: interaction feedback, modal polish, and readable typography.
+   Intentionally presentation-only; existing theme variables and app logic remain intact. */
+:where(button, .btn, .option-btn, .term-card, .custom-select-trigger,
+       .modal-option, .settings-lock-row, .add-to-custom-btn) {
+  -webkit-tap-highlight-color: transparent;
+  transition-property: transform, box-shadow, border-color, background-color, color, opacity;
+  transition-duration: 160ms;
+  transition-timing-function: ease;
+}
+:where(button, .btn, .option-btn, .term-card, .custom-select-trigger,
+       .modal-option, .settings-lock-row, .add-to-custom-btn):not(:disabled):active {
+  transform: translateY(1px) scale(.99);
+}
+:where(button, .btn, .option-btn, .term-card, .custom-select-trigger,
+       .modal-option, .settings-lock-row, .add-to-custom-btn):disabled {
+  cursor: not-allowed;
+  opacity: .62;
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(button, .btn, .option-btn, .term-card, .custom-select-trigger,
+         .modal-option, .settings-lock-row, .add-to-custom-btn):not(:disabled):hover {
+    box-shadow: 0 3px 10px rgba(16, 40, 66, .07);
+  }
+}
+
+/* Keep the existing modal colors and dimensions, while softening its entrance. */
+.modal-overlay.active > :where(.custom-modal-card, .settings-modal-content, .modal-notes-content) {
+  animation: reviewerModalEnter 190ms cubic-bezier(.2, .75, .25, 1) both;
+  transform-origin: center;
+}
+@keyframes reviewerModalEnter {
+  from { opacity: 0; transform: translateY(9px) scale(.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.custom-modal-card,
+.settings-modal-content,
+.modal-notes-content {
+  max-height: min(86vh, 820px);
+  max-height: min(86dvh, 820px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Improve reading rhythm without replacing the user's font or color theme. */
+body { line-height: 1.5; }
+.screen { min-width: 0; }
+.screen :where(h1, h2, h3, h4) { line-height: 1.25; text-wrap: balance; }
+.screen :where(p, li, .full-notes-body, .modal-notes-body,
+               .answer-explanation, .notes-display-card) {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.full-notes-body,
+.modal-notes-body,
+#term-detail-screen #term-detail-text {
+  max-width: 100%;
+  word-break: normal;
+}
+.screen :where(table) { max-width: 100%; }
+
+/* Tablet and larger screens retain a centered, fluid reading width. */
+@media (min-width: 601px) {
+  .container { width: min(100% - 32px, 1180px); }
+  #quiz-screen, #result-screen, #term-detail-screen { width: 100%; }
+}
+@media (min-width: 900px) {
+  #quiz-screen, #result-screen, #term-detail-screen { margin-left: auto; margin-right: auto; }
+}
+@media (max-width: 600px) {
+  .modal-overlay { align-items: center; }
+  .custom-modal-card, .settings-modal-content, .modal-notes-content {
+    width: 100%; max-width: 100%; max-height: 88dvh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(button, .btn, .option-btn, .term-card, .custom-select-trigger,
+         .modal-option, .settings-lock-row, .add-to-custom-btn),
+  .modal-overlay.active > :where(.custom-modal-card, .settings-modal-content, .modal-notes-content) {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+
+
+/* UX update 4–5: clearer search controls and a focused, responsive reading layout.
+   Uses the existing theme variables and leaves filtering/content data unchanged. */
+.reviewer-search-wrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+.reviewer-search-wrap .browse-search-input {
+  min-width: 0;
+  padding-right: 48px;
+}
+.reviewer-search-clear {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+  box-shadow: none;
+}
+.reviewer-search-clear[hidden] { display: none !important; }
+.reviewer-search-clear:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .reviewer-search-clear:hover { background: var(--surface-3, #edf3f9); color: var(--text-main); }
+}
+.reviewer-search-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+  margin: 4px 0 10px;
+  padding: clamp(22px, 4vw, 34px) 18px;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  background: var(--surface-2, #f8fafc);
+  color: var(--text-main);
+  text-align: center;
+}
+.reviewer-search-empty strong { font-size: .96rem; line-height: 1.4; overflow-wrap: anywhere; }
+.reviewer-search-empty p {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .86rem;
+  line-height: 1.55;
+}
+.reviewer-search-empty-clear {
+  min-height: 40px;
+  margin-top: 5px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card-bg, #fff);
+  color: var(--text-main);
+  font-size: .85rem;
+  font-weight: 700;
+}
+.reviewer-search-empty-clear:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.reviewer-search-empty-clear:active { transform: translateY(1px); }
+.reviewer-search-wrap mark,
+.term-card-title mark {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: rgba(125, 153, 184, .24);
+  color: inherit;
+  font-weight: 800;
+}
+
+/* Longer notes use a calm line length on wide displays and comfortable spacing on touch screens. */
+#term-detail-screen .full-notes-body {
+  width: 100%;
+  max-width: 900px;
+  margin-right: auto;
+  margin-left: auto;
+  padding: clamp(16px, 3.2vw, 30px);
+}
+#term-detail-screen #term-detail-text {
+  width: 100%;
+  max-width: 76ch;
+  margin: 0 auto;
+  font-size: clamp(.98rem, .22vw + .94rem, 1.06rem);
+  line-height: 1.82;
+  overflow-wrap: anywhere;
+}
+#term-detail-screen #term-detail-text > :first-child { margin-top: 0; }
+#term-detail-screen #term-detail-text > :last-child { margin-bottom: 0; }
+#term-detail-screen #term-detail-text p { margin: .82em 0; }
+#term-detail-screen #term-detail-text h1,
+#term-detail-screen #term-detail-text h2,
+#term-detail-screen #term-detail-text h3,
+#term-detail-screen #term-detail-text h4 {
+  margin: 1.45em 0 .58em;
+  scroll-margin-top: 16px;
+}
+#term-detail-screen #term-detail-text ul,
+#term-detail-screen #term-detail-text ol {
+  padding-left: 1.55em;
+  margin: .8em 0 1em;
+}
+#term-detail-screen #term-detail-text li { padding-left: .12em; margin: .38em 0; }
+#term-detail-screen #term-detail-text table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+#term-detail-screen #term-detail-text pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-2, #f8fafc);
+  white-space: pre;
+}
+#term-detail-screen #term-detail-text img,
+#term-detail-screen #term-detail-text video,
+#term-detail-screen #term-detail-text iframe {
+  max-width: 100%;
+}
+#term-detail-screen #term-detail-text img,
+#term-detail-screen #term-detail-text video { height: auto; }
+#notes-modal .modal-notes-body {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+#notes-modal #modal-notes-text > :first-child { margin-top: 0; }
+#notes-modal #modal-notes-text > :last-child { margin-bottom: 0; }
+#notes-modal #modal-notes-text p { margin: .78em 0; }
+#notes-modal #modal-notes-text table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Phone-first sizing, then let tablet and desktop use the available width naturally. */
+@media (max-width: 600px) {
+  .reviewer-search-clear { right: 6px; width: 40px; height: 40px; }
+  .reviewer-search-wrap .browse-search-input { min-height: 48px; padding-right: 50px; }
+  .reviewer-search-empty { padding: 24px 15px; }
+  #term-detail-screen .full-notes-body { padding: 16px; border-radius: 14px; }
+  #term-detail-screen #term-detail-text { font-size: .98rem; line-height: 1.78; }
+  #term-detail-screen #term-detail-text table { font-size: .84rem; }
+  #notes-modal .modal-notes-body { max-height: min(58dvh, 560px); }
+}
+@media (min-width: 601px) and (max-width: 1024px) {
+  #term-detail-screen { max-width: 860px; }
+  #term-detail-screen .full-notes-body { padding: clamp(20px, 3vw, 28px); }
+  #term-detail-screen #term-detail-text { max-width: 74ch; }
+}
+@media (min-width: 1025px) {
+  #term-detail-screen { max-width: 940px; }
+  #term-detail-screen #term-detail-text { max-width: 78ch; }
+}
+
+/* FIX: keep the original low-time Exam warning visible despite the quiz layout rules.
+   Per-question timers turn red at 5 seconds; session timers turn red at 10 seconds. */
+#quiz-screen .exam-timer-panel.is-low {
+  border-color: #d58a8a !important;
+  border-left-color: #b83e48 !important;
+  background: #fff6f6 !important;
+  color: #9d3038 !important;
+  box-shadow: 0 0 0 2px rgba(184, 62, 72, .07);
+}
+#quiz-screen .exam-timer-panel.is-low #exam-timer-caption,
+#quiz-screen .exam-timer-panel.is-low #exam-timer-display {
+  color: #9d3038 !important;
+}
+
+/* FIX: hide the browser's built-in search clear control.
+   The reviewer keeps its own single, theme-matched clear (X) button. */
+.reviewer-search-wrap input[type="search"]::-webkit-search-cancel-button,
+.reviewer-search-wrap input[type="search"]::-webkit-search-decoration,
+.reviewer-search-wrap input[type="search"]::-webkit-search-results-button,
+.reviewer-search-wrap input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+.reviewer-search-wrap input[type="search"]::-ms-clear,
+.reviewer-search-wrap input[type="search"]::-ms-reveal {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+
+
+/* UX update 6–8: mobile-first touch comfort, subtle screen transitions,
+   and clearer existing feedback states. Presentation-only; no app logic changes. */
+
+/* 6. Touch controls: preserve the current visual style while improving tap comfort. */
+:where(button, .btn, .option-btn, .modal-option, .custom-select-trigger) {
+  touch-action: manipulation;
+}
+
+@media (max-width: 600px) {
+  #home-screen .btn,
+  #quiz-screen .quiz-nav-row .btn,
+  #quiz-screen .option-btn,
+  #custom-set-screen > div:last-child .btn,
+  #review-only-screen .term-card,
+  .modal-overlay .btn,
+  .modal-overlay .modal-option,
+  .custom-select-trigger {
+    min-height: 46px;
+  }
+
+  #quiz-screen .option-btn { min-height: 52px; }
+  #quiz-screen .quiz-nav-row { gap: 10px; }
+  #review-only-screen #terms-list-container,
+  #custom-set-screen #custom-items-container { gap: 10px; }
+
+  /* Keep icon controls easy to tap without enlarging their icons or changing colors. */
+  .header-box > .home-btn,
+  #home-screen .settings-btn,
+  #flashcards-screen .flashcard-settings-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* Tablets and other touch-first devices also receive adequate tap targets. */
+@media (pointer: coarse) {
+  #home-screen .btn,
+  #quiz-screen .quiz-nav-row .btn,
+  #quiz-screen .option-btn,
+  #custom-set-screen > div:last-child .btn,
+  .modal-overlay .btn,
+  .modal-overlay .modal-option,
+  .custom-select-trigger {
+    min-height: 44px;
+  }
+
+  #quiz-screen .option-btn { min-height: 50px; }
+  .header-box > .home-btn,
+  #home-screen .settings-btn,
+  #flashcards-screen .flashcard-settings-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* 7. A very brief fade makes screen changes feel smoother without moving content. */
+@keyframes reviewerScreenFadeIn {
+  from { opacity: .72; }
+  to   { opacity: 1; }
+}
+.screen.active {
+  animation: reviewerScreenFadeIn 150ms ease-out both;
+}
+
+/* 8. Clarify the quiz's existing live feedback without changing answer behavior. */
+#quiz-screen #feedback-message:not(:empty) {
+  margin-top: 4px;
+  margin-bottom: 8px;
+  padding: 7px 10px;
+  border-inline-start: 3px solid currentColor;
+  border-radius: 8px;
+  background: var(--surface-2, #f8fafc);
+  line-height: 1.45;
+  animation: reviewerFeedbackReveal 140ms ease-out both;
+}
+@keyframes reviewerFeedbackReveal {
+  from { opacity: .65; }
+  to   { opacity: 1; }
+}
+
+/* Respect the operating system's reduced-motion preference on every device. */
+@media (prefers-reduced-motion: reduce) {
+  .screen.active,
+  #quiz-screen #feedback-message:not(:empty) {
+    animation: none !important;
+  }
+}
+
+
+/* AV crest + responsive layout polish. CSS/markup only; application logic is unchanged. */
+#home-screen > .header-box h1::before { content: none !important; display: none !important; }
+#home-screen > .header-box h1 { gap: 14px; }
+#home-screen .av-crest-logo { display:block; flex:0 0 62px; width:62px; height:70px; filter: drop-shadow(0 3px 5px rgba(0,0,0,.22)); }
+#home-screen > .header-box h1 span { min-width:0; }
+#result-screen .actions-group { display:flex; flex-direction:column; align-items:center; width:100%; gap:12px; }
+#result-screen .actions-group .btn { display:flex; align-items:center; justify-content:center; width:min(100%, 520px); min-height:56px; padding:14px 22px; margin:0 auto; text-align:center; font-size:clamp(.94rem, 1.15vw, 1.04rem); font-weight:750; }
+#result-screen #result-home-btn { width:min(100%, 520px); grid-column:auto; justify-self:auto; }
+#result-screen .review-stats { grid-template-columns:repeat(auto-fit, minmax(125px, 1fr)); }
+#result-screen .result-card-box, #result-screen .review-stats, #result-screen .exam-result-extra { width:100%; }
+@media (min-width: 900px) {
+  #home-screen > .header-box { min-height:132px; padding:26px 30px 32px; }
+  #home-screen .av-crest-logo { flex-basis:76px; width:76px; height:86px; }
+  #home-screen > .header-box h1 { font-size:clamp(1.35rem, 2.1vw, 1.8rem); }
+  #result-screen { width:min(100%, 900px); margin-inline:auto; }
+  #result-screen .actions-group { margin-top:20px !important; }
+}
+@media (max-width: 600px) {
+  #home-screen .av-crest-logo { flex-basis:50px; width:50px; height:58px; }
+  #home-screen > .header-box { gap:10px; }
+  #home-screen > .header-box h1 { gap:10px; }
+  #result-screen .actions-group .btn { width:100%; min-height:52px; }
+}
+
+
+/* AV Crest correction: strong shield silhouette and unmistakable AV initials. */
+#home-screen > .header-box h1::before {
+  content: none !important;
+  display: none !important;
+}
+#home-screen > .header-box h1 {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+}
+#home-screen .av-crest-logo {
+  display: block;
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  overflow: visible;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,.22));
+}
+#home-screen > .header-box h1 span { min-width: 0; }
+
+/* Result actions retain their original handlers and receive a consistent layout. */
+#result-screen .actions-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+}
+#result-screen .actions-group .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 520px);
+  min-height: 56px;
+  padding: 14px 22px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: clamp(.94rem, 1.15vw, 1.04rem);
+  font-weight: 750;
+}
+#result-screen #result-home-btn {
+  width: min(100%, 520px);
+  grid-column: auto;
+  justify-self: auto;
+}
+#result-screen .review-stats {
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+}
+#result-screen .result-card-box,
+#result-screen .review-stats,
+#result-screen .exam-result-extra { width: 100%; }
+
+/* Desktop and tablet layout: add usable page width without stretching content endlessly. */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .container {
+    box-sizing: border-box;
+    width: min(calc(100% - 40px), 1080px);
+    max-width: 1080px;
+    margin: 20px auto;
+    padding: clamp(24px, 3.2vw, 38px);
+  }
+  #home-screen { max-width: 980px; }
+  #quiz-screen,
+  #review-only-screen,
+  #custom-set-screen,
+  #result-screen,
+  #streak-dashboard-screen,
+  #streak-archive-detail-screen,
+  #classic-result-list-screen {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 960px;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 1025px) {
+  .container {
+    box-sizing: border-box;
+    width: min(calc(100% - 64px), 1320px);
+    max-width: 1320px;
+    min-height: calc(100dvh - 40px);
+    margin: 20px auto;
+    padding: 40px clamp(36px, 4vw, 64px);
+  }
+  #home-screen { max-width: 1080px; }
+  #quiz-screen,
+  #review-only-screen,
+  #custom-set-screen,
+  #result-screen,
+  #streak-dashboard-screen,
+  #streak-archive-detail-screen,
+  #classic-result-list-screen {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1040px;
+    margin-inline: auto;
+  }
+}
+
+/* Make popup dialogs comfortably readable on tablets and computers.
+   Mobile popup rules (up to 600px) remain as they were. */
+@media (min-width: 601px) {
+  .modal-overlay {
+    box-sizing: border-box;
+    padding: clamp(22px, 3vw, 42px);
+    overflow-y: auto;
+  }
+  .custom-modal-card,
+  .settings-modal-content {
+    box-sizing: border-box;
+    width: min(92vw, 760px);
+    max-width: 760px;
+    max-height: calc(100dvh - 56px);
+    padding: clamp(26px, 3vw, 38px);
+    border-radius: 20px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  #settings-modal .settings-premium-card {
+    width: min(90vw, 780px) !important;
+    max-width: 780px !important;
+    max-height: calc(100dvh - 56px);
+    padding: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  #notes-modal .modal-notes-content {
+    box-sizing: border-box;
+    width: min(92vw, 900px);
+    max-width: 900px;
+    max-height: calc(100dvh - 56px);
+    padding: 0;
+    overflow: hidden;
+  }
+  #exam-review-modal .exam-review-card {
+    box-sizing: border-box;
+    width: min(92vw, 820px) !important;
+    max-width: 820px !important;
+    max-height: calc(100dvh - 56px);
+  }
+  #add-items-modal .custom-modal-card {
+    width: min(92vw, 820px);
+    max-width: 820px;
+  }
+  #custom-select-modal .custom-modal-card {
+    width: min(88vw, 580px);
+    max-width: 580px;
+  }
+  #flashcard-setup-modal .settings-modal-content {
+    width: min(90vw, 680px);
+    max-width: 680px;
+  }
+  #custom-alert-modal .settings-modal-content,
+  #confirm-clear-custom-modal .settings-modal-content,
+  #notes-completed-modal .settings-modal-content,
+  #delete-progress-modal .custom-modal-card {
+    width: min(88vw, 600px);
+    max-width: 600px;
+  }
+}
+
+/* More room on full desktop displays while preserving the same mobile proportions. */
+@media (min-width: 1025px) {
+  #home-screen > .header-box {
+    min-height: 142px;
+    padding: 28px 40px 34px;
+  }
+  #home-screen .av-crest-logo {
+    flex-basis: 88px;
+    width: 88px;
+    height: 88px;
+  }
+  #home-screen > .header-box h1 {
+    gap: 18px;
+    font-size: clamp(1.45rem, 1.8vw, 1.9rem);
+  }
+}
+
+/* Exam results have four statistic tiles; keep them readable at each viewport width. */
+#result-screen .review-stats.exam-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 900px) {
+  #result-screen .review-stats.exam-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 360px) {
+  #result-screen .review-stats.exam-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Keep the existing compact mobile treatment and its original icon dimensions. */
+@media (max-width: 600px) {
+  #home-screen .av-crest-logo {
+    flex-basis: 50px;
+    width: 50px;
+    height: 58px;
+  }
+  #home-screen > .header-box { gap: 10px; }
+  #home-screen > .header-box h1 { gap: 10px; }
+  #result-screen .actions-group .btn { width: 100%; min-height: 52px; }
+}
+
+
+
+/* Result statistics layout: keep visible tiles balanced when the streak tile is hidden. */
+#result-screen .review-stats.classic-stats {
+  box-sizing: border-box;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Three-card Classic results: same overall card scale as the four-card row, centered. */
+#result-screen .review-stats.classic-stats-no-streak {
+  box-sizing: border-box;
+  width: 75%;
+  margin-left: auto;
+  margin-right: auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Exam results use four tiles (including Unanswered) and retain their own layout. */
+#result-screen .review-stats.exam-stats {
+  box-sizing: border-box;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* At tablet and mobile widths, four Classic cards become a 2x2 grid. */
+@media (max-width: 900px) {
+  #result-screen .review-stats.classic-stats,
+  #result-screen .review-stats.exam-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Three visible Classic cards stay on one row on mobile, with no empty second row. */
+@media (max-width: 600px) {
+  #result-screen .review-stats.classic-stats-no-streak {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #result-screen .review-stats.classic-stats-no-streak .stat-card {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 12px 4px;
+  }
+  #result-screen .review-stats.classic-stats-no-streak .stat-card strong {
+    font-size: clamp(1.05rem, 5vw, 1.3rem);
+  }
+  #result-screen .review-stats.classic-stats-no-streak .stat-card span {
+    display: block;
+    font-size: clamp(.58rem, 2.5vw, .72rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 360px) {
+  #result-screen .review-stats.classic-stats-no-streak {
+    gap: 6px;
+  }
+  #result-screen .review-stats.classic-stats-no-streak .stat-card {
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+}
+
+
+
+/* AV Coins + Task: intentionally visible in Game Mode only. */
+.avcoins-indicator[hidden],
+#game-task-btn[hidden] { display: none !important; }
+
+#home-screen .avcoins-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  min-height: 30px;
+  margin: -11px 0 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: #354a63;
+  background: transparent;
+  box-shadow: none;
+  font-size: .84rem;
+  font-weight: 750;
+}
+#home-screen .avcoins-indicator .coin-stack-icon,
+.task-coins-line .coin-stack-icon {
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  fill: none;
+  stroke: #b78329;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#home-screen .avcoins-indicator .avcoins-label { color: #586b80; }
+#home-screen .avcoins-indicator strong {
+  min-width: 1.5ch;
+  color: #193454;
+  font-size: .98rem;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+#home-screen #game-task-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  min-height: 62px;
+  margin: -9px 0 18px !important;
+  padding: 10px 42px 10px 16px;
+  border: 0;
+  border-bottom: 1px solid #dce5f1;
+  border-radius: 0;
+  color: #193454;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+  font-size: .94rem;
+  font-weight: 800;
+  letter-spacing: .005em;
+  gap: 13px;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+#home-screen #game-task-btn::before,
+#home-screen #game-task-btn::after { content: none !important; display: none !important; }
+#home-screen #game-task-btn .task-entry-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  fill: none;
+  stroke: #193f6b;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#home-screen #game-task-btn .task-entry-chevron {
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#home-screen #game-task-btn:hover {
+  color: #102b4d;
+  background: #f7f9fc;
+  border-bottom-color: #bdcddd;
+  box-shadow: none;
+  transform: none;
+}
+#home-screen #game-task-btn:focus-visible {
+  outline: 3px solid rgba(77, 119, 162, .35);
+  outline-offset: 2px;
+}
+
+.task-screen {
+  display: none;
+  width: 100%;
+  max-width: 900px;
+  min-width: 0;
+  margin: 0 auto;
+  align-content: start;
+  gap: 0;
+}
+.task-screen.active { display: flex; flex-direction: column; }
+.task-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 13px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 18px !important;
+  padding: 0 0 14px;
+  border-bottom: 1px solid #e2e8ef;
+}
+.task-page-header .task-back-btn {
+  position: static;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  transform: none;
+  color: #193454;
+  background: #f3f6f9;
+  border: 1px solid #dce4ec;
+  border-radius: 12px;
+  box-shadow: none;
+}
+.task-page-header h2 {
+  min-width: 0;
+  margin: 0;
+  color: #193454;
+  font-size: clamp(1.15rem, 2.4vw, 1.48rem);
+  font-weight: 850;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.task-coins-line {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-height: 30px;
+  margin: -5px 0 24px;
+  color: #586b80;
+  font-size: .86rem;
+  font-weight: 750;
+}
+.task-coins-line strong {
+  color: #193454;
+  font-size: .98rem;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+.task-section-label {
+  margin: 0 0 7px;
+  color: #708198;
+  font-size: .69rem;
+  font-weight: 850;
+  letter-spacing: .14em;
+}
+.task-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+}
+.task-card {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-width: 0;
+  min-height: 86px;
+  margin: 0;
+  padding: 14px 5px;
+  border: 0;
+  border-bottom: 1px solid #e1e7ee;
+  border-radius: 0;
+  color: #193454;
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease;
+}
+.task-card:hover:not(:disabled) {
+  color: #102b4d;
+  background: #f7f9fc;
+  border-bottom-color: #bfccda;
+  box-shadow: none;
+  transform: none;
+}
+.task-card:focus-visible {
+  outline: 3px solid rgba(77, 119, 162, .35);
+  outline-offset: 2px;
+}
+.task-card:disabled,
+.task-card-disabled { opacity: .66; cursor: not-allowed; }
+.task-card-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: #244a70;
+}
+.task-card-icon svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.task-card-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+}
+.task-card-kicker {
+  color: #718198;
+  font-size: .62rem;
+  font-weight: 850;
+  letter-spacing: .13em;
+  line-height: 1.3;
+}
+.task-card-copy strong {
+  color: #1b3552;
+  font-size: .96rem;
+  font-weight: 850;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.task-card-copy small {
+  color: #6b7b8e;
+  font-size: .76rem;
+  font-weight: 550;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.task-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 120px;
+  min-height: 26px;
+  padding: 5px 9px;
+  border: 1px solid #d6e0e9;
+  border-radius: 999px;
+  color: #35526f;
+  background: #f2f6fa;
+  font-size: .64rem;
+  font-weight: 850;
+  letter-spacing: .025em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.task-status-muted { color: #768496; background: #f5f6f8; border-color: #e4e7eb; }
+
+.daily-challenge-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; width: 100%; min-width: 0; }
+.task-challenge-panel,
+.task-reward-panel {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #dce4ec;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(20, 43, 68, .045);
+}
+.task-challenge-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  margin-bottom: 9px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: #3c5d7d;
+  background: #edf3f8;
+  font-size: .63rem;
+  font-weight: 850;
+  letter-spacing: .12em;
+}
+.task-challenge-panel h3,
+.task-reward-panel h3 {
+  margin: 0 0 9px;
+  color: #1b3552;
+  font-size: 1rem;
+  font-weight: 850;
+  line-height: 1.35;
+}
+.task-challenge-panel p {
+  margin: 0 0 10px;
+  color: #627387;
+  font-size: .85rem;
+  line-height: 1.55;
+}
+.task-mode-label { color: #294968 !important; font-weight: 800; }
+.task-result-score {
+  margin-top: 12px !important;
+  color: #6c7d90 !important;
+  font-weight: 750;
+}
+.task-result-total {
+  display: block;
+  margin: 4px 0 8px;
+  color: #193f6b;
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  font-weight: 900;
+  letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums;
+}
+.task-item-reward { color: #8a6424 !important; font-weight: 750; }
+.task-result-note { margin-top: 13px !important; font-size: .76rem !important; }
+.task-reward-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid #edf0f3;
+  color: #53657a;
+  font-size: .83rem;
+  line-height: 1.4;
+}
+.task-reward-row:last-child { border-bottom: 0; }
+.task-reward-row strong {
+  color: #1d3b5c;
+  font-size: .82rem;
+  font-weight: 800;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.task-reward-row.is-earned strong { color: #26704f; }
+.task-earned-list { margin: 12px 0 5px; padding-top: 3px; border-top: 1px solid #e6ebf0; }
+.task-claim-button {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 12px;
+  border-radius: 11px;
+  font-size: .94rem;
+  font-weight: 850;
+}
+
+@media (min-width: 760px) {
+  .task-screen { max-width: 900px; }
+  .task-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 26px; }
+  .task-card { align-items: center; padding: 16px 8px; border-top: 1px solid #e1e7ee; }
+  .task-card:first-child { border-top: 1px solid #e1e7ee; }
+  .daily-challenge-content { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); align-items: start; }
+}
+@media (max-width: 600px) {
+  #home-screen .avcoins-indicator { margin: -9px 0 15px; }
+  #home-screen #game-task-btn { min-height: 58px; margin: -8px 0 15px !important; }
+  .task-screen { max-width: 100%; }
+  .task-page-header { margin-bottom: 16px !important; }
+  .task-card { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 9px; min-height: 82px; padding: 12px 2px; }
+  .task-card-icon { width: 32px; height: 32px; }
+  .task-card-icon svg { width: 22px; height: 22px; }
+  .task-card-copy strong { font-size: .88rem; }
+  .task-card-copy small { font-size: .72rem; }
+  .task-status { max-width: 100px; padding: 4px 7px; font-size: .59rem; }
+  .task-challenge-panel, .task-reward-panel { padding: 15px; }
+  .task-reward-row { font-size: .77rem; }
+  .task-reward-row strong { font-size: .76rem; }
+}
+@media (min-width: 1100px) {
+  .task-screen { max-width: 960px; }
+  .task-list { column-gap: 38px; }
+}
+
+
+/* Game Mode task pages: centered headings and clearer, more polished task cards. */
+.task-page-header {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  align-items: center;
+  justify-content: stretch;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 0 14px;
+}
+.task-page-header .task-back-btn {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  width: 40px;
+  height: 40px;
+}
+.task-page-header h2 {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  text-wrap: balance;
+}
+.task-page-header::after {
+  content: "";
+  grid-column: 3;
+  grid-row: 1;
+  width: 40px;
+  height: 40px;
+}
+.task-section-label { display: none; }
+.task-coins-line { margin-top: -3px; margin-bottom: 20px; }
+.task-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.task-card {
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 14px;
+  min-height: 94px;
+  padding: 15px 16px;
+  border: 1px solid #dce5ee;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #fff 0%, #f9fbfd 100%);
+  box-shadow: 0 4px 13px rgba(25, 52, 84, .055);
+  text-align: left;
+}
+.task-card:hover:not(:disabled) {
+  border-color: #bdcddd;
+  background: #f7f9fc;
+  box-shadow: 0 7px 18px rgba(25, 52, 84, .085);
+  transform: translateY(-1px);
+}
+.task-card-icon {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e0e8f0;
+  border-radius: 12px;
+  background: #f1f5f9;
+}
+.task-card-icon svg { width: 24px; height: 24px; }
+.task-card-copy { gap: 4px; }
+.task-card-kicker {
+  color: #718198;
+  font-size: .65rem;
+  letter-spacing: .15em;
+  line-height: 1.2;
+}
+.task-card-copy strong {
+  color: #193454;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.task-status {
+  min-height: 30px;
+  padding: 6px 11px;
+  border-color: #d6e0e9;
+  background: #f2f6fa;
+  font-size: .67rem;
+}
+.task-status-muted {
+  color: #758397;
+  background: #f5f7f9;
+  border-color: #e1e6eb;
+}
+.task-card:disabled,
+.task-card-disabled { opacity: .82; }
+.daily-challenge-content { gap: 16px; }
+.task-challenge-panel,
+.task-reward-panel {
+  border-color: #dce5ee;
+  border-radius: 15px;
+  box-shadow: 0 5px 16px rgba(20, 43, 68, .05);
+}
+.task-challenge-panel > h3,
+.task-reward-panel > h3 {
+  margin: 0 0 12px;
+  text-align: center;
+}
+.task-challenge-panel > p { text-align: center; }
+.task-mode-label {
+  display: inline-block;
+  width: 100%;
+  margin: 4px 0 10px !important;
+  text-align: center;
+}
+.task-result-total { text-align: center; }
+.task-result-score,
+.task-result-note,
+.task-item-reward { text-align: center; }
+.task-earned-list { margin-top: 14px; }
+@media (min-width: 760px) {
+  .task-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .task-card { min-height: 104px; padding: 16px; border: 1px solid #dce5ee; }
+}
+@media (max-width: 600px) {
+  .task-page-header { grid-template-columns: 38px minmax(0, 1fr) 38px; gap: 8px; }
+  .task-page-header .task-back-btn,
+  .task-page-header::after { width: 38px; height: 38px; }
+  .task-page-header h2 { font-size: clamp(1.05rem, 5vw, 1.28rem); }
+  .task-coins-line { margin-bottom: 16px; }
+  .task-list { gap: 10px; }
+  .task-card { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; min-height: 84px; padding: 12px; }
+  .task-card-icon { width: 38px; height: 38px; }
+  .task-card-copy strong { font-size: .91rem; }
+  .task-card-kicker { font-size: .61rem; }
+  .task-status { min-height: 27px; padding: 5px 8px; font-size: .61rem; }
+  .task-challenge-panel,
+  .task-reward-panel { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .task-card,
+  .task-card:hover:not(:disabled) { transition: none; transform: none; }
+}
+
+/* AV Coins visual identity: AV coin mark on Home, wallet balance on Task page. */
+#home-screen .avcoins-indicator {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  margin: -8px 0 14px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 0;
+  color: #193454;
+  background: transparent;
+  box-shadow: none;
+  cursor: default;
+  text-align: left;
+}
+#home-screen .avcoins-indicator .avcoin-logo {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  object-fit: contain;
+}
+#home-screen .avcoins-indicator strong {
+  min-width: 1.5ch;
+  color: #193454;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+#home-screen .avcoins-indicator:hover,
+#home-screen .avcoins-indicator:active {
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  filter: none;
+}
+#home-screen .avcoins-indicator:focus-visible {
+  outline: 2px solid rgba(77, 119, 162, .42);
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+
+.task-coins-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  min-height: 104px;
+  margin: -3px 0 20px;
+  padding: 0 2px 16px;
+  border-bottom: 1px solid #e2e8ef;
+  color: #193454;
+}
+.task-wallet-brand {
+  display: flex;
+  flex: 0 0 58px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+}
+.task-wallet-brand img {
+  display: block;
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+.task-wallet-brand span {
+  color: #718198;
+  font-size: .48rem;
+  font-weight: 750;
+  letter-spacing: .025em;
+  line-height: 1.1;
+}
+.task-coins-line > strong {
+  margin-left: auto;
+  color: #193454;
+  font-size: clamp(1.35rem, 3.5vw, 1.7rem);
+  font-weight: 850;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 600px) {
+   #home-screen .avcoins-indicator { min-height: 38px; margin: -8px 0 14px; }
+  #home-screen .avcoins-indicator .avcoin-logo { width: 36px; height: 36px; flex-basis: 36px; }
+  #home-screen .avcoins-indicator strong { font-size: 1rem; }
+  .task-coins-line { min-height: 96px; margin-bottom: 16px; padding-bottom: 13px; }
+  .task-wallet-brand { flex-basis: 58px; }
+  .task-wallet-brand img { width: 46px; height: 46px; }
+  .task-wallet-brand span { font-size: .48rem; }
+}
+
+/* Final AV Coins alignment and 10% size refinement. */
+#home-screen .avcoins-indicator {
+  justify-content: flex-end;
+  min-height: 34px;
+  margin: -8px 0 14px;
+  padding: 0 2px;
+  gap: 6px;
+}
+#home-screen .avcoins-indicator .avcoin-logo {
+  width: 32px;
+  height: 32px;
+  flex-basis: 32px;
+}
+#home-screen .avcoins-indicator strong {
+  font-size: .9rem;
+}
+
+.task-coins-line {
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  min-height: 86px;
+  margin: -3px 0 18px;
+  padding: 0 2px 13px;
+}
+.task-wallet-brand {
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+.task-wallet-brand img {
+  width: 41px;
+  height: 41px;
+}
+.task-wallet-brand span {
+  font-size: .43rem;
+}
+.task-coins-line > strong {
+  margin-left: 0;
+  font-size: clamp(1.22rem, 3.15vw, 1.53rem);
+}
+@media (max-width: 600px) {
+  #home-screen .avcoins-indicator { min-height: 34px; }
+  #home-screen .avcoins-indicator .avcoin-logo {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+  #home-screen .avcoins-indicator strong { font-size: .9rem; }
+  .task-coins-line { min-height: 86px; gap: 9px; margin-bottom: 14px; padding-bottom: 12px; }
+  .task-wallet-brand { flex-basis: auto; }
+  .task-wallet-brand img { width: 41px; height: 41px; }
+  .task-wallet-brand span { font-size: .43rem; }
+}
+
+/* GAME MODE ONLY — Weekly Daily Reward panel */
+.daily-reward-content { display: flex; flex-direction: column; gap: 14px; width: 100%; padding: 4px 0 22px; }
+.daily-reward-summary { display: flex; flex-direction: column; gap: 5px; padding: 17px; border: 1px solid #dce5ee; border-radius: 16px; background: linear-gradient(135deg, #fffaf0, #fff); }
+.daily-reward-summary > span, .daily-reward-claim-panel > div > span { color: #8b6a2e; font-size: .68rem; font-weight: 800; letter-spacing: .11em; }
+.daily-reward-summary strong { color: #26384b; font-size: 1.08rem; }
+.daily-reward-summary small { color: #69798a; font-size: .75rem; line-height: 1.4; }
+.daily-reward-week-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.daily-reward-day { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 12px; border: 1px solid #dfe6ee; border-radius: 13px; background: #fff; }
+.daily-reward-day.is-today { border: 2px solid #d6a947; padding: 11px; background: #fffaf0; }
+.daily-reward-day-top { display: flex; justify-content: space-between; align-items: center; gap: 5px; }
+.daily-reward-day-top strong { color: #293b50; font-size: .84rem; }
+.daily-reward-day-top span { color: #8290a0; font-size: .63rem; }
+.daily-reward-value { color: #34485d; font-size: .78rem; font-weight: 700; line-height: 1.35; }
+.daily-reward-status { align-self: flex-start; padding: 4px 7px; border-radius: 20px; background: #edf1f5; color: #687789; font-size: .6rem; font-weight: 800; letter-spacing: .04em; }
+.daily-reward-day.available .daily-reward-status { background: #e4f5e9; color: #237443; }
+.daily-reward-day.claimed .daily-reward-status { background: #e8eef8; color: #345b91; }
+.daily-reward-day.missed .daily-reward-status { background: #fce9e7; color: #a53d35; }
+.daily-reward-claim-panel { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px; border: 1px solid #dce5ee; border-radius: 15px; background: #fff; }
+.daily-reward-claim-panel > div { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.daily-reward-claim-panel > div > strong { color: #26384b; font-size: .88rem; line-height: 1.35; }
+.daily-reward-claim-button { flex: 0 0 auto; min-width: 105px; margin: 0; }
+.daily-reward-claim-button:disabled { opacity: .58; cursor: not-allowed; }
+.daily-reward-note { margin: 0; color: #748294; font-size: .75rem; line-height: 1.55; }
+@media (max-width: 390px) {
+  .daily-reward-week-grid { grid-template-columns: 1fr; }
+  .daily-reward-claim-panel { align-items: stretch; flex-direction: column; }
+  .daily-reward-claim-button { width: 100%; }
+}
+
+/* Clean, single-column reward rows matching the existing Game Mode task theme. */
+.daily-reward-content { display: block; padding-top: 0; }
+.daily-reward-week-list { display: flex; flex-direction: column; width: 100%; }
+.daily-reward-day {
+  appearance: none; -webkit-appearance: none;
+  display: grid; grid-template-columns: minmax(78px, .8fr) minmax(0, 2fr) auto;
+  align-items: center; gap: 12px; width: 100%; min-width: 0; min-height: 76px;
+  margin: 0; padding: 12px 5px; border: 0; border-bottom: 1px solid #e1e7ee;
+  border-radius: 0; color: #193454; background: transparent; box-shadow: none;
+  font: inherit; text-align: left; cursor: default;
+}
+.daily-reward-day:first-child { border-top: 1px solid #e1e7ee; }
+.daily-reward-day:disabled { opacity: 1; }
+.daily-reward-day.available { cursor: pointer; background: #f5f9fd; }
+.daily-reward-day.available:hover { background: #edf4fa; }
+.daily-reward-day:focus-visible { outline: 3px solid rgba(77,119,162,.35); outline-offset: -2px; }
+.daily-reward-day-name { color: #1b3552; font-size: .92rem; font-weight: 850; }
+.daily-reward-values { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; min-width: 0; color: #40566e; font-size: .8rem; font-weight: 700; }
+.daily-reward-coin { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.daily-reward-coin img { width: 27px; height: 27px; object-fit: contain; }
+.daily-reward-coin strong { color: #193454; font-size: .9rem; font-weight: 850; }
+.daily-reward-box { display: inline-flex; align-items: center; gap: 6px; color: #5d6f82; font-size: .76rem; font-weight: 650; }
+.daily-reward-chest-icon { display: block; width: 42px; height: 42px; flex: 0 0 42px; object-fit: contain; }
+.daily-reward-status { justify-self: end; align-self: center; padding: 0; border: 0; border-radius: 0; background: transparent; color: #7b8998; font-size: .64rem; font-weight: 850; letter-spacing: .035em; white-space: nowrap; }
+.daily-reward-day.available .daily-reward-status { color: #2e6b9c; }
+.daily-reward-day.claimed .daily-reward-status { color: #527a61; }
+.daily-reward-day.missed .daily-reward-status { color: #9a7773; }
+.daily-reward-day.is-today { box-shadow: inset 3px 0 #4c7ba6; padding-left: 12px; }
+
+/* Daily Task Challenge uses the same clean Game Mode palette and vertical row rhythm. */
+.daily-challenge-content { display: flex; flex-direction: column; gap: 18px; }
+.task-challenge-summary,
+.task-reward-panel,
+.task-earned-panel {
+  width: 100%; min-width: 0; padding: 0; border: 0; border-radius: 0;
+  background: transparent; box-shadow: none;
+}
+.task-challenge-summary { display: flex; flex-direction: column; align-items: center; padding: 8px 8px 20px; border-bottom: 1px solid #e1e7ee; }
+.task-challenge-summary h3,
+.task-reward-panel h3 { margin: 0 0 10px; color: #1b3552; font-size: 1.05rem; font-weight: 850; text-align: center; }
+.task-challenge-intro p { margin: 0; color: #627387; font-size: .84rem; text-align: center; }
+.task-result-score { margin: 3px 0 12px !important; color: #718198 !important; font-size: .88rem !important; font-weight: 750; }
+.task-result-total { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; color: #193f6b; }
+.task-wallet-mark { width: 38px; height: 38px; }
+.task-av-coin-mark { display: inline-block; width: 34px; height: 34px; object-fit: contain; vertical-align: middle; }
+.task-result-total strong { color: #193f6b; font-size: clamp(1.55rem, 5vw, 2rem); font-weight: 900; font-variant-numeric: tabular-nums; }
+.task-summary-item { color: #53677d; font-size: .78rem; font-weight: 750; }
+.task-reward-panel h3 { margin: 0; padding: 4px 0 10px; border-bottom: 1px solid #e1e7ee; }
+.task-reward-panel .task-reward-row,
+.task-earned-list .task-reward-row { min-height: 58px; padding: 10px 4px; border-bottom: 1px solid #e8edf2; }
+.task-reward-panel .task-reward-row > span,
+.task-earned-list .task-reward-row > span { color: #53657a; font-size: .85rem; font-weight: 650; }
+.task-reward-panel .task-reward-row strong,
+.task-earned-list .task-reward-row strong { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; color: #1d3b5c; font-size: .88rem; }
+.task-reward-row strong .task-av-coin-mark { width: 27px; height: 27px; }
+.task-reward-row strong em { color: #53677d; font-size: .72rem; font-style: normal; font-weight: 700; }
+.task-earned-panel { padding-top: 2px; }
+.task-earned-list { margin: 0; padding: 0; border: 0; }
+.task-claim-button { width: 100%; min-height: 48px; margin-top: 14px; }
+@media (max-width: 420px) {
+  .daily-reward-day { grid-template-columns: minmax(70px, .75fr) minmax(0, 1.6fr) auto; gap: 7px; min-height: 72px; padding-right: 1px; }
+  .daily-reward-day-name { font-size: .82rem; }
+  .daily-reward-values { gap: 6px; font-size: .72rem; }
+  .daily-reward-coin img { width: 24px; height: 24px; }
+  .daily-reward-coin strong { font-size: .82rem; }
+  .daily-reward-box { font-size: .68rem; }
+  .daily-reward-chest-icon { width: 36px; height: 36px; flex-basis: 36px; }
+  .daily-reward-status { font-size: .57rem; }
+  .task-reward-panel .task-reward-row > span { font-size: .78rem; }
+  .task-reward-panel .task-reward-row strong { font-size: .8rem; }
+}
+.daily-reward-day.is-today { border: 0; border-bottom: 1px solid #e1e7ee; padding: 12px 5px 12px 12px; }
+.daily-reward-day.available .daily-reward-status,
+.daily-reward-day.claimed .daily-reward-status,
+.daily-reward-day.missed .daily-reward-status { background: transparent; }
+
+/* Restored AV Coins labels */
+#home-screen .avcoins-indicator .avcoins-label { display:block; font-size:.66rem; font-weight:750; color:#586b80; line-height:1; margin-right:2px; }
+
+#home-screen .avcoin-logo-wrap { display:flex; flex-direction:column; align-items:center; gap:2px; flex:0 0 auto; }
+#home-screen .avcoins-indicator .avcoins-label { margin:0; font-size:.62rem; }
+
+
+/* Home Game Mode wallet and Inventory: matching icon-and-label alignment. */
+#home-screen .inventory-wallet-row {
+  align-items: center;
+}
+#home-screen .avcoins-indicator {
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  min-height: 42px;
+  margin: 0;
+  padding: 0;
+}
+#home-screen .avcoin-logo-wrap {
+  display: flex;
+  flex: 0 0 32px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  width: 32px;
+}
+#home-screen .avcoins-indicator .avcoin-logo {
+  display: block;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+#home-screen .avcoins-indicator .avcoins-label,
+#home-screen .inventory-open-btn .inventory-home-label {
+  display: block;
+  margin: 0;
+  color: #586b80;
+  font-size: .50rem;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+#home-screen .avcoins-indicator strong {
+  align-self: flex-start;
+  margin: 9px 0 0;
+  color: #193454;
+  font-size: .78rem;
+  font-weight: 850;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+#home-screen .inventory-open-btn {
+  position: relative;
+  display: flex;
+  flex: 0 0 52px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  width: 52px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+#home-screen .inventory-open-btn .inventory-home-icon {
+  display: block;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.28));
+}
+#home-screen .inventory-open-btn .inventory-mail-badge {
+  top: -5px;
+  right: -3px;
+}

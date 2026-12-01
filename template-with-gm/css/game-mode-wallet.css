@@ -1,0 +1,298 @@
+/* GAME MODE ONLY — Royal Treasury wallet and transaction history. */
+.game-wallet-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: max(15px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: #f4ead5;
+  background:
+    radial-gradient(ellipse at 50% -13%, rgba(101, 132, 160, .32), transparent 48%),
+    linear-gradient(158deg, #0b1a29 0%, #17314a 53%, #0b1928 100%);
+}
+.game-wallet-screen.active { display: flex; flex-direction: column; gap: 17px; }
+.wallet-page-header {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  margin: 0 0 2px;
+  padding: 0 0 13px;
+  border-bottom: 1px solid rgba(222, 188, 119, .28);
+}
+.wallet-page-header::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(229,194,122,.58), transparent);
+}
+.wallet-page-header h2 {
+  min-width: 0;
+  margin: 0;
+  color: #f2d28e;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1rem, 4.4vw, 1.28rem);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: .105em;
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 12px rgba(226,184,96,.2);
+}
+.wallet-back-btn {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(222,188,119,.38);
+  border-radius: 12px;
+  color: #f3d79e;
+  background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.wallet-header-spacer { display: block; width: 42px; height: 42px; }
+.treasury-balance-card {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 174px;
+  padding: 17px 15px 16px;
+  overflow: hidden;
+  border: 1px solid rgba(228, 192, 120, .55);
+  border-radius: 19px;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(220, 178, 94, .18), transparent 61%),
+    linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.018)),
+    linear-gradient(90deg, rgba(205,161,79,.07), transparent, rgba(205,161,79,.07));
+  box-shadow: 0 13px 27px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.08);
+}
+.treasury-balance-card::before,
+.treasury-balance-card::after {
+  position: absolute;
+  top: 50%;
+  color: rgba(229,190,112,.46);
+  content: "✦";
+  font-size: 1.05rem;
+  transform: translateY(-50%);
+}
+.treasury-balance-card::before { left: 18px; }
+.treasury-balance-card::after { right: 18px; }
+.treasury-kicker {
+  color: #c7a96c;
+  font-size: .62rem;
+  font-weight: 900;
+  letter-spacing: .17em;
+}
+.treasury-balance-card > img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,.37));
+}
+.treasury-balance-card > strong {
+  color: #fff0cb;
+  font-size: clamp(1.7rem, 6vw, 2.15rem);
+  font-weight: 950;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 10px rgba(0,0,0,.32);
+}
+.treasury-currency-label {
+  color: #c4ad7f;
+  font-size: .63rem;
+  font-weight: 850;
+  letter-spacing: .15em;
+}
+.treasury-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  width: 100%;
+}
+.treasury-stat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 86px;
+  padding: 13px 12px;
+  border: 1px solid rgba(222,188,119,.28);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.02));
+  box-shadow: inset 0 1px rgba(255,255,255,.05);
+}
+.treasury-stat-card > span {
+  color: #c6b58f;
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: .045em;
+}
+.treasury-stat-card strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: #f6e4bb;
+  font-size: 1.04rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.treasury-stat-card strong img { width: 24px; height: 24px; object-fit: contain; }
+.treasury-stat-card.earned { border-color: rgba(135,190,151,.35); }
+.treasury-stat-card.spent { border-color: rgba(212,164,115,.35); }
+.treasury-history-section { width: 100%; min-width: 0; }
+.treasury-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 1px 9px;
+}
+.treasury-section-heading h3 {
+  min-width: 0;
+  margin: 0;
+  color: #e8c77f;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: .78rem;
+  font-weight: 900;
+  letter-spacing: .13em;
+}
+.treasury-section-heading button {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border: 1px solid rgba(222,188,119,.35);
+  border-radius: 9px;
+  color: #f0d69a;
+  background: rgba(205,161,79,.08);
+  font-size: .61rem;
+  font-weight: 900;
+  letter-spacing: .09em;
+  cursor: pointer;
+}
+.treasury-transaction-list { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.treasury-transaction {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 11px;
+  border: 1px solid rgba(222,188,119,.2);
+  border-radius: 13px;
+  background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.018));
+  box-shadow: inset 0 1px rgba(255,255,255,.035);
+}
+.treasury-transaction-emblem {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(222,188,119,.35);
+  border-radius: 50%;
+  color: #f4dca7;
+  background: rgba(205,161,79,.12);
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+.treasury-transaction-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.treasury-transaction-copy > strong {
+  overflow: hidden;
+  color: #f0dfbd;
+  font-size: .79rem;
+  font-weight: 850;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.treasury-transaction-source { color: #c4ad7f; font-size: .62rem; line-height: 1.3; }
+.treasury-transaction-copy time { color: #aebdca; font-size: .61rem; line-height: 1.3; }
+.treasury-transaction-amount {
+  color: #f2dcae;
+  font-size: .83rem;
+  font-weight: 950;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.treasury-transaction-amount.is-earned { color: #a9dfb8; }
+.treasury-transaction-amount.is-spent { color: #f0c28d; }
+.treasury-transaction.is-earned .treasury-transaction-emblem { color: #a9dfb8; border-color: rgba(135,190,151,.4); }
+.treasury-transaction.is-spent .treasury-transaction-emblem { color: #f0c28d; border-color: rgba(212,164,115,.4); }
+.treasury-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 142px;
+  justify-content: center;
+  padding: 20px 14px;
+  border: 1px dashed rgba(222,188,119,.3);
+  border-radius: 15px;
+  color: #c4b28d;
+  text-align: center;
+  background: rgba(255,255,255,.025);
+}
+.treasury-empty-state > span { color: #d5b46e; font-size: 1.35rem; }
+.treasury-empty-state strong { color: #f0d9a5; font-family: Georgia, 'Times New Roman', serif; font-size: .95rem; }
+.treasury-empty-state p { max-width: 310px; margin: 0; color: #aebdca; font-size: .72rem; line-height: 1.45; }
+.wallet-history-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid rgba(221,188,119,.3);
+  border-radius: 13px;
+  background: rgba(4,13,23,.35);
+}
+.wallet-history-filters button {
+  min-height: 40px;
+  padding: 8px 7px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #b5c0c9;
+  background: transparent;
+  font-size: .67rem;
+  font-weight: 900;
+  letter-spacing: .09em;
+}
+.wallet-history-filters button.is-active {
+  border-color: rgba(243,211,145,.5);
+  color: #172b3e;
+  background: linear-gradient(180deg,#f1d38e,#c99c4e);
+  box-shadow: 0 3px 12px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.45);
+}
+.wallet-full-history-list { padding-bottom: 12px; }
+.game-wallet-screen button:focus-visible { outline: 2px solid rgba(245,215,150,.8); outline-offset: 3px; }
+
+@media (min-width: 760px) {
+  .game-wallet-screen { align-items: center; padding-right: 28px; padding-left: 28px; }
+  .wallet-page-header, .treasury-balance-card, .treasury-stat-grid, .treasury-history-section,
+  .wallet-history-filters, .wallet-full-history-list { width: min(100%, 760px); }
+  .treasury-balance-card { min-height: 190px; }
+  .treasury-stat-card { min-height: 96px; padding-left: 18px; }
+}
+@media (max-width: 420px) {
+  .game-wallet-screen { padding-right: 12px; padding-left: 12px; }
+  .treasury-transaction { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 8px; padding: 10px 8px; }
+  .treasury-transaction-emblem { width: 31px; height: 31px; }
+  .treasury-transaction-amount { font-size: .76rem; }
+}

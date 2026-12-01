@@ -1,0 +1,270 @@
+/* ADVENTURER'S GUILD × CELESTIAL FANTASY
+   Game Mode Home only. Ambient layers are decorative and never intercept input. */
+body.game-atmosphere-active {
+  --atmo-ink: #e9e3d4;
+  --atmo-muted: #b9c0cc;
+  background: #080f1d !important;
+  color: var(--atmo-ink);
+  align-items: stretch;
+}
+body.game-atmosphere-active .container {
+  z-index: 1;
+  width: min(100%, 1180px);
+  max-width: 1180px;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: clamp(16px, 2.5vw, 30px);
+  background: transparent !important;
+  color: var(--atmo-ink);
+  box-shadow: none;
+}
+.game-atmosphere {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 4%, rgba(92, 104, 157, .24), transparent 46%),
+    linear-gradient(180deg, #111b31 0%, #10182b 48%, #080f1d 100%);
+  transition: filter 2s ease, background 3s ease;
+}
+.atmo-sky, .atmo-stars, .atmo-aurora, .atmo-cloud, .atmo-mist,
+.atmo-rain, .atmo-wind, .atmo-particles, .atmo-lightning {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.atmo-sky {
+  opacity: .9;
+  background:
+    radial-gradient(ellipse at 12% 32%, rgba(81, 99, 147, .16), transparent 36%),
+    radial-gradient(ellipse at 88% 20%, rgba(104, 71, 145, .18), transparent 38%),
+    linear-gradient(180deg, transparent 30%, rgba(4, 9, 19, .34));
+}
+.atmo-stars {
+  opacity: .72;
+  background-image:
+    radial-gradient(1px 1px at 8% 18%, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 22% 37%, #e7dcff 98%, transparent),
+    radial-gradient(1px 1px at 39% 12%, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 57% 28%, #f8e6bd 98%, transparent),
+    radial-gradient(1px 1px at 72% 13%, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 91% 34%, #d9d8ff 98%, transparent),
+    radial-gradient(1px 1px at 83% 58%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 14% 66%, #e7dcff 98%, transparent);
+  background-size: 390px 290px;
+  animation: atmo-twinkle 7s ease-in-out infinite alternate;
+}
+.atmo-aurora {
+  top: -22%;
+  height: 68%;
+  opacity: .19;
+  filter: blur(27px);
+  background: linear-gradient(115deg, transparent 12%, rgba(83, 151, 158, .38) 32%, rgba(119, 88, 173, .32) 52%, transparent 76%);
+  transform: rotate(-9deg) scale(1.2);
+  animation: atmo-aurora-drift 28s ease-in-out infinite alternate;
+}
+.atmo-cloud {
+  top: 4%;
+  height: 45%;
+  opacity: .2;
+  filter: blur(25px);
+  background:
+    radial-gradient(ellipse at 12% 50%, rgba(153, 166, 190, .5) 0 8%, transparent 24%),
+    radial-gradient(ellipse at 34% 38%, rgba(116, 130, 161, .52) 0 11%, transparent 29%),
+    radial-gradient(ellipse at 66% 52%, rgba(150, 151, 181, .45) 0 12%, transparent 30%),
+    radial-gradient(ellipse at 91% 34%, rgba(109, 124, 155, .5) 0 9%, transparent 25%);
+  transform: scale(1.2);
+  animation: atmo-cloud-drift 82s linear infinite alternate;
+}
+.atmo-cloud-front {
+  top: 15%;
+  opacity: .13;
+  filter: blur(34px);
+  transform: scale(1.45);
+  animation-duration: 54s;
+  animation-direction: alternate-reverse;
+}
+.atmo-citadel {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: min(54vh, 470px);
+  opacity: .56;
+  pointer-events: none;
+  filter: drop-shadow(0 -12px 28px rgba(65, 80, 112, .12));
+}
+.atmo-citadel svg { display: block; width: 100%; height: 100%; }
+.atmo-mist {
+  top: auto;
+  bottom: -8%;
+  height: 54%;
+  opacity: .22;
+  filter: blur(25px);
+  background:
+    radial-gradient(ellipse at 18% 70%, rgba(119, 145, 173, .38), transparent 42%),
+    radial-gradient(ellipse at 76% 55%, rgba(105, 117, 164, .3), transparent 43%);
+  animation: atmo-mist-flow 24s ease-in-out infinite alternate;
+}
+.atmo-rain {
+  opacity: 0;
+  background-image: repeating-linear-gradient(105deg, transparent 0 19px, rgba(205, 220, 241, .24) 20px, transparent 21px 34px);
+  background-size: 100% 100%;
+  transform: translateY(-18%);
+  transition: opacity 2.5s ease;
+  animation: atmo-rain-fall .55s linear infinite;
+}
+.atmo-wind {
+  opacity: 0;
+  background: repeating-linear-gradient(168deg, transparent 0 58px, rgba(203, 216, 236, .10) 59px, transparent 61px 110px);
+  transform: translateX(-12%);
+  transition: opacity 1.2s ease;
+  animation: atmo-wind-drift 7s ease-in-out infinite;
+}
+.atmo-particles {
+  opacity: .48;
+  background-image:
+    radial-gradient(2px 2px at 13% 72%, rgba(242, 212, 151, .85) 98%, transparent),
+    radial-gradient(1.5px 1.5px at 34% 83%, rgba(197, 188, 255, .8) 98%, transparent),
+    radial-gradient(2px 2px at 67% 66%, rgba(242, 212, 151, .8) 98%, transparent),
+    radial-gradient(1.5px 1.5px at 88% 78%, rgba(198, 210, 255, .8) 98%, transparent);
+  background-size: 330px 280px;
+  animation: atmo-particle-rise 22s linear infinite;
+}
+.atmo-lightning {
+  z-index: 3;
+  opacity: 0;
+  background: rgba(219, 228, 255, .0);
+}
+.game-atmosphere.weather-cloudy .atmo-cloud { opacity: .36; }
+.game-atmosphere.weather-rain .atmo-cloud { opacity: .42; }
+.game-atmosphere.weather-rain .atmo-rain { opacity: .32; }
+.game-atmosphere.weather-windy .atmo-cloud { opacity: .3; animation-duration: 29s; }
+.game-atmosphere.weather-windy .atmo-wind { opacity: .34; }
+.game-atmosphere.weather-storm {
+  filter: brightness(.72) saturate(.82);
+  background: linear-gradient(180deg, #111827 0%, #101626 54%, #080d18 100%);
+}
+.game-atmosphere.weather-storm .atmo-cloud { opacity: .58; filter: blur(22px); }
+.game-atmosphere.weather-storm .atmo-rain { opacity: .52; }
+.game-atmosphere.weather-storm .atmo-wind { opacity: .2; }
+.game-atmosphere.weather-mystic .atmo-aurora { opacity: .4; }
+.game-atmosphere.weather-mystic .atmo-particles { opacity: .78; }
+.game-atmosphere.lightning-strike .atmo-lightning {
+  animation: atmo-lightning-flash .62s ease-out both;
+}
+.game-atmosphere.wind-gust .atmo-wind { opacity: .4; }
+.game-atmosphere.wind-gust .atmo-cloud { animation-duration: 22s; }
+.game-atmosphere.celestial-pulse .atmo-aurora { opacity: .52; }
+.game-atmosphere.celestial-pulse .atmo-stars { opacity: 1; }
+
+/* Re-skin the existing Home controls as dark guild panels; all original IDs/actions remain. */
+#home-screen.game-mode-active > .header-box {
+  border: 1px solid rgba(210, 177, 111, .5);
+  border-top: 1px solid rgba(210, 177, 111, .5);
+  border-radius: 24px;
+  background:
+    linear-gradient(180deg, rgba(12, 20, 36, .35), rgba(9, 15, 28, .92)),
+    radial-gradient(ellipse at 50% 0, rgba(152, 123, 185, .24), transparent 65%);
+  box-shadow: 0 16px 38px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.07);
+  backdrop-filter: blur(8px);
+}
+#home-screen.game-mode-active > .header-box h1,
+#home-screen.game-mode-active > .header-box h1 span { color: #f5e6c4; }
+#home-screen.game-mode-active .settings-btn {
+  border-color: rgba(224, 192, 126, .48) !important;
+  color: #f2dfb7 !important;
+  background: rgba(10, 18, 32, .7) !important;
+}
+#home-screen.game-mode-active .form-group {
+  min-width: 0;
+  margin-bottom: 13px;
+  padding: 12px 13px;
+  border: 1px solid rgba(196, 157, 91, .34);
+  border-radius: 15px;
+  background: rgba(20, 30, 48, .82);
+  box-shadow: 0 7px 20px rgba(0,0,0,.13);
+  backdrop-filter: blur(8px);
+}
+#home-screen.game-mode-active .form-group > label {
+  color: #e6d2a8;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+#home-screen.game-mode-active .form-group .custom-select-trigger {
+  border-color: rgba(185, 153, 102, .42);
+  color: #f2eadb;
+  background: linear-gradient(180deg, rgba(37, 48, 68, .98), rgba(23, 33, 51, .98));
+}
+#home-screen.game-mode-active .game-home-player-name {
+  color: #f1dfb9;
+  text-shadow: 0 2px 12px rgba(0,0,0,.8);
+}
+#home-screen.game-mode-active .game-player-entry-button:hover { background: rgba(222, 194, 139, .1); }
+#home-screen.game-mode-active .inventory-wallet-row,
+#home-screen.game-mode-active .form-group:has(> #category-trigger),
+#home-screen.game-mode-active .form-group:has(> #exam-mode-trigger),
+#home-screen.game-mode-active .game-task-entry {
+  border-color: rgba(196, 157, 91, .4);
+  color: #eee3cf;
+  background: linear-gradient(145deg, rgba(29, 39, 58, .92), rgba(15, 24, 41, .94));
+  box-shadow: 0 9px 24px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.055);
+  backdrop-filter: blur(9px);
+}
+#home-screen.game-mode-active .form-group:has(> #category-trigger) > label,
+#home-screen.game-mode-active .form-group:has(> #exam-mode-trigger) > label { color: #e8cf9e; }
+#home-screen.game-mode-active .form-group:has(> #category-trigger) .custom-select-trigger,
+#home-screen.game-mode-active .form-group:has(> #exam-mode-trigger) .custom-select-trigger {
+  border-color: rgba(185, 153, 102, .45);
+  color: #f2eadb;
+  background: linear-gradient(180deg, rgba(37, 48, 68, .98), rgba(23, 33, 51, .98));
+}
+#home-screen.game-mode-active .inventory-open-btn .inventory-home-label,
+#home-screen.game-mode-active .avcoins-indicator .avcoins-label { color: #d8c7a7; }
+#home-screen.game-mode-active .avcoins-home-value { color: #f0cb77; }
+#home-screen.game-mode-active .game-task-entry { color: #f0dfbd; }
+#home-screen.game-mode-active #start-btn {
+  border-color: #b88b43;
+  color: #30200d;
+  background: linear-gradient(180deg, #f4dfaa, #d7ae63 54%, #a87936);
+  box-shadow: 0 9px 24px rgba(0,0,0,.26), inset 0 1px rgba(255,255,255,.65);
+}
+#home-screen.game-mode-active .app-watermark { color: rgba(210, 218, 231, .55); }
+
+@media (min-width: 760px) {
+  body.game-atmosphere-active .container { padding: 30px clamp(28px, 5vw, 64px); }
+  #home-screen.game-mode-active { max-width: 1180px; }
+  #home-screen.game-mode-active > .header-box { grid-column: 1 / -1; }
+  #home-screen.game-mode-active #game-mode-home-panel { grid-column: 1 / -1; }
+  #home-screen.game-mode-active > .app-watermark { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  body.game-atmosphere-active .container { padding: 16px 14px 24px; }
+  #home-screen.game-mode-active > .header-box { border-radius: 0 0 22px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-atmosphere *, .game-atmosphere *::before, .game-atmosphere *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+@keyframes atmo-twinkle { from { opacity: .4; } to { opacity: .92; } }
+@keyframes atmo-aurora-drift { from { transform: translateX(-5%) rotate(-9deg) scale(1.2); } to { transform: translateX(7%) rotate(-4deg) scale(1.28); } }
+@keyframes atmo-cloud-drift { from { translate: -5% 0; } to { translate: 6% 2%; } }
+@keyframes atmo-mist-flow { from { transform: translateX(-5%) scale(1); } to { transform: translateX(6%) scale(1.12); } }
+@keyframes atmo-rain-fall { from { background-position: 0 -30vh; } to { background-position: 0 30vh; } }
+@keyframes atmo-wind-drift { 0%,100% { transform: translate(-12%, 0); } 50% { transform: translate(10%, 2%); } }
+@keyframes atmo-particle-rise { from { background-position: 0 100%; } to { background-position: 40px -100%; } }
+@keyframes atmo-lightning-flash {
+  0%, 100% { opacity: 0; background: transparent; }
+  12% { opacity: .72; background: rgba(217, 228, 255, .48); }
+  22% { opacity: .08; background: rgba(210, 225, 255, .12); }
+  34% { opacity: .5; background: rgba(222, 231, 255, .38); }
+  55% { opacity: .03; }
+}

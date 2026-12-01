@@ -1,0 +1,351 @@
+/* GAME MODE ONLY — Royal Academy home layout. Other reviewer modes keep their existing screens and styles. */
+#game-mode-home-panel[hidden] { display: none !important; }
+#game-mode-home-panel:not([hidden]) { display: contents !important; }
+
+#home-screen.game-mode-active > .header-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 196px;
+  margin-bottom: 14px !important;
+  padding: 20px 56px 23px !important;
+  border: 1px solid rgba(228, 190, 111, .55);
+  border-top: 0;
+  border-radius: 0 0 30px 30px;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(237, 202, 128, .18), transparent 58%),
+    linear-gradient(128deg, #0c2340 0%, #173d68 56%, #102b4d 100%);
+  box-shadow: 0 12px 26px rgba(16, 43, 77, .18), inset 0 -1px rgba(255,255,255,.12);
+}
+#home-screen.game-mode-active > .header-box::after {
+  position: absolute;
+  right: 13%;
+  bottom: 9px;
+  left: 13%;
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(230, 194, 121, .65), transparent);
+}
+#home-screen.game-mode-active > .header-box h1 {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  color: #fff2d5;
+  text-align: center;
+  line-height: 1.2;
+  letter-spacing: .075em;
+}
+#home-screen.game-mode-active > .header-box h1 span {
+  color: #fff0cf;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(.88rem, 3.8vw, 1.16rem);
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-align: center;
+  text-shadow: 0 2px 9px rgba(0,0,0,.24);
+}
+#home-screen.game-mode-active .av-crest-logo {
+  flex: 0 0 auto;
+  width: clamp(90px, 22vw, 112px);
+  height: clamp(86px, 21vw, 106px);
+  filter: drop-shadow(0 5px 8px rgba(0,0,0,.26));
+}
+#home-screen.game-mode-active .settings-btn {
+  position: absolute !important;
+  top: 13px;
+  right: 13px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(239, 211, 154, .52) !important;
+  color: #f7e7c2 !important;
+  background: rgba(7, 23, 41, .3) !important;
+}
+
+#home-screen.game-mode-active #game-player-entry[hidden] { display: none !important; }
+#home-screen.game-mode-active #game-player-entry {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0 0 12px;
+}
+#home-screen.game-mode-active .game-player-entry-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: min(100%, 300px);
+  min-height: 0;
+  padding: 6px 12px 10px;
+  border: 0;
+  border-radius: 20px;
+  color: #193454;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+#home-screen.game-mode-active .game-player-entry-button:hover { background: rgba(223, 205, 169, .2); }
+#home-screen.game-mode-active .game-home-portrait { display: grid; place-items: center; }
+#home-screen.game-mode-active .game-home-avatar { width: clamp(154px, 39vw, 188px); }
+#home-screen.game-mode-active .game-home-player-name {
+  max-width: min(100%, 280px);
+  color: #183552;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.04rem, 3.7vw, 1.25rem);
+  font-weight: 900;
+  line-height: 1.22;
+  letter-spacing: .025em;
+  text-align: center;
+  text-shadow: 0 1px rgba(255,255,255,.8);
+}
+
+#home-screen.game-mode-active .inventory-wallet-row {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 20px;
+  padding: 10px 11px;
+  border: 1px solid rgba(184, 145, 73, .34);
+  border-radius: 17px;
+  background: linear-gradient(135deg, rgba(255,253,246,.96), rgba(242,232,210,.94));
+  box-shadow: 0 4px 12px rgba(42, 55, 69, .06), inset 0 1px rgba(255,255,255,.9);
+}
+#home-screen.game-mode-active .home-game-shortcuts {
+  order: 1;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(14px, 4vw, 22px);
+}
+#home-screen.game-mode-active .inventory-open-btn {
+  display: flex;
+  flex: 0 0 62px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 62px;
+  height: 62px;
+  padding: 2px;
+  border: 0;
+  border-radius: 11px;
+  color: #25415d;
+  background: transparent;
+  box-shadow: none;
+}
+#home-screen.game-mode-active .inventory-open-btn .inventory-home-icon {
+  display: block;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px rgba(25, 42, 60, .17));
+}
+#home-screen.game-mode-active .inventory-open-btn .inventory-home-label {
+  color: #485c70;
+  font-size: .63rem;
+  font-weight: 850;
+  line-height: 1;
+}
+#home-screen.game-mode-active .avcoins-indicator {
+  order: 2;
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: auto auto;
+  grid-template-rows: 42px auto;
+  align-items: center;
+  justify-items: center;
+  column-gap: 4px;
+  row-gap: 2px;
+  min-width: 0;
+  margin: 0 0 0 auto;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 0;
+  color: #25415d;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  text-align: center;
+}
+#home-screen.game-mode-active .avcoins-indicator[hidden] { display: none !important; }
+#home-screen.game-mode-active .avcoin-logo-wrap {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 44px;
+  height: auto;
+}
+#home-screen.game-mode-active .avcoins-indicator .avcoin-logo {
+  display: block;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+#home-screen.game-mode-active .avcoins-indicator .avcoins-label {
+  position: static;
+  color: #485c70;
+  font-size: .63rem;
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  transform: none;
+}
+#home-screen.game-mode-active .avcoins-home-value {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  margin: 0;
+  color: #C49A38;
+  font-size: .95rem;
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+#home-screen.game-mode-active .avcoins-indicator:focus-visible,
+#home-screen.game-mode-active .inventory-open-btn:focus-visible,
+#home-screen.game-mode-active .game-player-entry-button:focus-visible {
+  outline: 3px solid rgba(185, 137, 54, .5);
+  outline-offset: 3px;
+}
+#home-screen.game-mode-active .inventory-wallet-row:has(.avcoins-indicator[hidden]) { display: none; }
+
+/* The chosen Royal Academy selection cards retain the original controls and modal actions. */
+#home-screen.game-mode-active .form-group:has(> #category-trigger),
+#home-screen.game-mode-active .form-group:has(> #exam-mode-trigger) {
+  position: relative;
+  min-width: 0;
+  margin-bottom: 14px;
+  padding: 14px 14px 13px;
+  border: 1px solid rgba(187, 145, 72, .45);
+  border-radius: 17px;
+  background: linear-gradient(145deg, #fffdf7, #f3ead7);
+  box-shadow: 0 5px 14px rgba(35, 52, 70, .055), inset 0 1px rgba(255,255,255,.95);
+}
+#home-screen.game-mode-active .form-group:has(> #category-trigger)::before,
+#home-screen.game-mode-active .form-group:has(> #exam-mode-trigger)::before {
+  position: absolute;
+  top: 0;
+  right: 16px;
+  left: 16px;
+  height: 2px;
+  content: "";
+  border-radius: 0 0 2px 2px;
+  background: linear-gradient(90deg, transparent, #c49a51, transparent);
+}
+#home-screen.game-mode-active .form-group:has(> #category-trigger) > label,
+#home-screen.game-mode-active .form-group:has(> #exam-mode-trigger) > label {
+  margin-bottom: 10px;
+  color: #173a5f;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: .82rem;
+  font-weight: 900;
+  letter-spacing: .09em;
+}
+#home-screen.game-mode-active .form-group:has(> #category-trigger) > label::before,
+#home-screen.game-mode-active .form-group:has(> #exam-mode-trigger) > label::before { background-color: #b58a43; }
+#home-screen.game-mode-active .form-group:has(> #category-trigger) .custom-select-trigger,
+#home-screen.game-mode-active .form-group:has(> #exam-mode-trigger) .custom-select-trigger {
+  min-height: 58px;
+  padding: 14px 16px;
+  border: 1px solid #d8c49b;
+  border-radius: 13px;
+  color: #223e58;
+  background: linear-gradient(180deg, #fffefa, #f7f0e2);
+  box-shadow: inset 0 1px rgba(255,255,255,.9), 0 2px 5px rgba(38, 53, 66, .04);
+  font-size: .98rem;
+  font-weight: 750;
+}
+#home-screen.game-mode-active #start-btn {
+  min-height: 62px;
+  margin-top: 4px !important;
+  border: 1px solid #9f702b;
+  color: #33230f;
+  background: linear-gradient(180deg, #f5dfa5 0%, #dfba70 48%, #bd8a3d 100%);
+  box-shadow: 0 8px 18px rgba(133, 94, 39, .2), inset 0 1px rgba(255,255,255,.62);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.02rem;
+  font-weight: 950;
+  letter-spacing: .055em;
+  text-shadow: 0 1px rgba(255,255,255,.35);
+}
+#home-screen.game-mode-active #start-btn:hover {
+  color: #2e200f;
+  background: linear-gradient(180deg, #f9e9bb 0%, #e8c982 48%, #c8994d 100%);
+  box-shadow: 0 10px 22px rgba(133, 94, 39, .24), inset 0 1px rgba(255,255,255,.68);
+}
+#home-screen.game-mode-active #start-btn::before,
+#home-screen.game-mode-active #start-btn::after { color: #4a3216; }
+#home-screen.game-mode-active .game-task-entry {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 54px;
+  margin: 2px 0 13px;
+  padding: 12px 15px;
+  border: 1px solid rgba(187, 145, 72, .4);
+  border-radius: 14px;
+  color: #193b5e;
+  background: linear-gradient(145deg, #fffdf7, #f3ead7);
+  box-shadow: 0 4px 11px rgba(35,52,70,.05);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: .91rem;
+  font-weight: 850;
+  letter-spacing: .045em;
+  text-align: left;
+}
+#home-screen.game-mode-active .game-task-entry[hidden] { display: none !important; }
+#home-screen.game-mode-active .task-entry-icon { width: 21px; height: 21px; fill: none; stroke: #a67a35; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#home-screen.game-mode-active .task-entry-chevron { width: 18px; height: 18px; fill: none; stroke: #a67a35; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (min-width: 760px) {
+  #home-screen.screen.game-mode-active.active { display: grid; }
+  #home-screen.game-mode-active {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 22px;
+    max-width: 980px;
+  }
+  #home-screen.game-mode-active > .form-group:has(> #category-trigger),
+  #home-screen.game-mode-active > .form-group:has(> #exam-mode-trigger) { grid-column: auto; }
+  #home-screen.game-mode-active > .form-group:has(> #subcategory-trigger),
+  #home-screen.game-mode-active > .form-group:has(> #order-trigger) { grid-column: 1 / -1; }
+  #home-screen.game-mode-active > .form-group:has(> #exam-timer-type-trigger),
+  #home-screen.game-mode-active > .form-group:has(> #exam-timer-trigger) { grid-column: auto; }
+  #home-screen.game-mode-active > .header-box { min-height: 224px; }
+  #home-screen.game-mode-active .game-home-avatar { width: 194px; }
+}
+
+@media (max-width: 420px) {
+  #home-screen.game-mode-active > .header-box { min-height: 178px; padding: 18px 52px 20px !important; }
+  #home-screen.game-mode-active .avcoins-indicator { min-width: 0; column-gap: 4px; padding: 2px 0; }
+  #home-screen.game-mode-active .avcoins-indicator .avcoin-logo { width: 40px; height: 40px; }
+  #home-screen.game-mode-active .avcoin-logo-wrap { width: 42px; }
+  #home-screen.game-mode-active .avcoins-home-value { font-size: .86rem; }
+  #home-screen.game-mode-active .home-game-shortcuts { gap: 9px; }
+  #home-screen.game-mode-active .inventory-open-btn { flex-basis: 58px; width: 58px; height: 58px; }
+  #home-screen.game-mode-active .inventory-open-btn .inventory-home-icon { width: 40px; height: 40px; flex-basis: 40px; }
+}

@@ -1,0 +1,617 @@
+/* GAME MODE ONLY — Task pages with a distinct quest-board treatment.
+   Color and material cues are aligned with Inventory / Shop (deep navy + gold/cream)
+   without copying their layouts. */
+
+.task-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: #f4ead5;
+  background:
+    radial-gradient(ellipse at 50% -14%, rgba(99, 129, 153, .25), transparent 48%),
+    linear-gradient(158deg, #0d1b2b 0%, #172d43 52%, #0b1928 100%);
+}
+.task-screen.active {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.task-page-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 13px;
+  min-height: 48px;
+  margin: 0 0 18px !important;
+  padding: 0 0 14px;
+  border-bottom: 1px solid rgba(222, 188, 119, .25);
+}
+.task-page-header::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(229, 194, 122, .5), transparent);
+}
+.task-page-header .task-back-btn {
+  display: grid;
+  flex: 0 0 42px;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(222, 188, 119, .34);
+  border-radius: 12px;
+  color: #f3d79e;
+  background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+  box-shadow: inset 0 1px rgba(255,255,255,.05);
+  font-size: 1.8rem;
+}
+.task-page-header h2 {
+  min-width: 0;
+  margin: 0;
+  color: #f2d28e;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.12rem, 4.8vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: .06em;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 12px rgba(226, 184, 96, .15);
+}
+
+/* The Task balance intentionally reuses the exact Shop wallet structure and sizing. */
+.task-wallet-panel {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 130px;
+  margin: 0 0 19px;
+  border-color: rgba(222, 188, 119, .38);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.018)),
+    linear-gradient(90deg, rgba(205,161,79,.05), transparent, rgba(205,161,79,.05));
+}
+.task-wallet-panel .shop-wallet-logo {
+  width: 66px;
+  height: 66px;
+}
+.task-wallet-panel .shop-wallet-value {
+  color: #f8e5b8;
+  font-size: 1.25rem;
+}
+.task-wallet-panel .shop-wallet-label {
+  color: #c4ad7f;
+}
+
+/* Task landing page — two compact quest cards instead of plain divider rows. */
+.task-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 11px;
+  width: 100%;
+}
+.task-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 86px;
+  margin: 0;
+  padding: 14px 13px;
+  overflow: hidden;
+  border: 1px solid rgba(218, 184, 112, .31);
+  border-radius: 14px;
+  color: #f4ead5;
+  background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.022));
+  box-shadow: 0 9px 22px rgba(0,0,0,.16), inset 0 1px rgba(255,255,255,.055);
+  text-align: left;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.task-card::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  content: "";
+  background: linear-gradient(180deg, transparent, rgba(229,194,122,.82), transparent);
+}
+.task-card:hover:not(:disabled) {
+  border-color: rgba(229, 194, 122, .56);
+  color: #fff1cf;
+  background: linear-gradient(145deg, rgba(255,255,255,.105), rgba(205,161,79,.045));
+  box-shadow: 0 11px 24px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.07);
+  transform: translateY(-1px);
+}
+.task-card:focus-visible {
+  outline: 2px solid rgba(235, 201, 132, .65);
+  outline-offset: 3px;
+}
+.task-card-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(222, 188, 119, .28);
+  border-radius: 11px;
+  color: #e5c27a;
+  background: radial-gradient(circle at 50% 15%, rgba(229,194,122,.14), rgba(255,255,255,.025));
+}
+.task-card-icon svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.task-card-copy { gap: 4px; }
+.task-card-kicker {
+  color: #b99c67;
+  font-size: .59rem;
+  font-weight: 850;
+  letter-spacing: .12em;
+}
+.task-card-copy strong {
+  color: #f2d99f;
+  font-size: .93rem;
+  font-weight: 850;
+  line-height: 1.3;
+}
+.task-card-copy small {
+  color: #b9c5cf;
+  font-size: .73rem;
+}
+.task-status {
+  max-width: 112px;
+  min-height: 26px;
+  padding: 5px 8px;
+  border: 1px solid rgba(222, 188, 119, .3);
+  border-radius: 999px;
+  color: #d8c49a;
+  background: rgba(205, 161, 79, .08);
+  font-size: .59rem;
+  font-weight: 850;
+  letter-spacing: .035em;
+  white-space: nowrap;
+}
+#daily-challenge-card .task-status:where(:not(:empty)) {
+  border-color: rgba(229, 194, 122, .48);
+  color: #f5dfad;
+  background: rgba(205, 161, 79, .16);
+}
+
+/* Daily Reward — a weekly reward ledger with a stronger current-day state. */
+.daily-reward-content {
+  display: block;
+  width: 100%;
+  padding: 0 0 22px;
+}
+.daily-reward-week-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.daily-reward-day {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(66px, .72fr) minmax(0, 1.8fr) auto;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  min-height: 72px;
+  margin: 0;
+  padding: 11px 10px 11px 12px;
+  border: 1px solid rgba(218, 184, 112, .22);
+  border-radius: 12px;
+  color: #eadfc9;
+  background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.018));
+  box-shadow: inset 0 1px rgba(255,255,255,.035);
+  font: inherit;
+  text-align: left;
+}
+.daily-reward-day:first-child { border-top: 1px solid rgba(218, 184, 112, .22); }
+.daily-reward-day:disabled { opacity: 1; }
+.daily-reward-day.available {
+  border-color: rgba(229, 194, 122, .64);
+  background: linear-gradient(110deg, rgba(205,161,79,.16), rgba(255,255,255,.045));
+  box-shadow: inset 2px 0 #d9b66d, 0 5px 15px rgba(0,0,0,.12);
+  cursor: pointer;
+}
+.daily-reward-day.available:hover { background: linear-gradient(110deg, rgba(205,161,79,.23), rgba(255,255,255,.06)); }
+.daily-reward-day:focus-visible { outline: 2px solid rgba(235, 201, 132, .65); outline-offset: 2px; }
+.daily-reward-day.is-today { padding-left: 14px; border-color: rgba(229, 194, 122, .62); }
+.daily-reward-day-name {
+  color: #f0d69a;
+  font-size: .84rem;
+  font-weight: 850;
+}
+.daily-reward-values {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  color: #d5c8ae;
+  font-size: .74rem;
+}
+.daily-reward-coin { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.daily-reward-coin img { width: 25px; height: 25px; object-fit: contain; }
+.daily-reward-coin strong {
+  color: #f8e5b8;
+  font-size: .88rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.daily-reward-box { color: #c4cbd1; font-size: .7rem; }
+.daily-reward-chest-icon { width: 36px; height: 36px; flex: 0 0 36px; }
+.daily-reward-status {
+  justify-self: end;
+  align-self: center;
+  padding: 5px 7px;
+  border: 1px solid rgba(180, 194, 207, .18);
+  border-radius: 999px;
+  color: #aebdca;
+  background: rgba(255,255,255,.035);
+  font-size: .55rem;
+  font-weight: 900;
+  letter-spacing: .045em;
+  white-space: nowrap;
+}
+.daily-reward-day.available .daily-reward-status {
+  border-color: rgba(229, 194, 122, .45);
+  color: #f6dfa9;
+  background: rgba(205, 161, 79, .16);
+}
+.daily-reward-day.claimed .daily-reward-status {
+  border-color: rgba(118, 159, 174, .25);
+  color: #b7ccd8;
+  background: rgba(75, 115, 135, .12);
+}
+.daily-reward-day.missed .daily-reward-status { color: #b68d86; }
+
+/* Daily Task Challenge — reward summary, earned list, and claim action. */
+.daily-challenge-content { display: flex; flex-direction: column; gap: 13px; padding: 0 0 22px; }
+.task-challenge-summary,
+.task-reward-panel,
+.task-earned-panel {
+  width: 100%;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid rgba(218, 184, 112, .26);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+  box-shadow: 0 8px 22px rgba(0,0,0,.13), inset 0 1px rgba(255,255,255,.045);
+}
+.task-challenge-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 17px 14px 18px;
+  border-color: rgba(229, 194, 122, .34);
+  background: radial-gradient(ellipse at 50% 0%, rgba(205,161,79,.13), transparent 68%), linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+}
+.task-challenge-summary h3,
+.task-reward-panel h3 {
+  margin: 0 0 10px;
+  color: #f0d69a;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: .99rem;
+  font-weight: 850;
+  letter-spacing: .035em;
+  text-align: center;
+}
+.task-challenge-intro p {
+  margin: 0;
+  color: #b9c5cf;
+  font-size: .8rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.task-result-score {
+  margin: 2px 0 11px !important;
+  color: #c4ad7f !important;
+  font-size: .81rem !important;
+  font-weight: 800;
+}
+.task-result-total {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  color: #f8e5b8;
+}
+.task-wallet-mark { width: 37px; height: 37px; object-fit: contain; }
+.task-av-coin-mark { display: inline-block; width: 26px; height: 26px; object-fit: contain; vertical-align: middle; }
+.task-result-total strong {
+  color: #f8e5b8;
+  font-size: clamp(1.55rem, 5vw, 1.9rem);
+  font-weight: 950;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 9px rgba(0,0,0,.24);
+}
+.task-summary-item { color: #d9c18e; font-size: .72rem; font-weight: 800; }
+.task-reward-panel h3 {
+  margin: 0 0 5px;
+  padding: 1px 0 11px;
+  border-bottom: 1px solid rgba(222, 188, 119, .2);
+}
+.task-reward-panel .task-reward-row,
+.task-earned-list .task-reward-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 55px;
+  padding: 9px 2px;
+  border-bottom: 1px solid rgba(222, 188, 119, .13);
+}
+.task-reward-panel .task-reward-row:last-child,
+.task-earned-list .task-reward-row:last-child { border-bottom: 0; }
+.task-reward-panel .task-reward-row > span,
+.task-earned-list .task-reward-row > span {
+  color: #c3cbd2;
+  font-size: .8rem;
+  font-weight: 650;
+}
+.task-reward-panel .task-reward-row strong,
+.task-earned-list .task-reward-row strong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  color: #f8e5b8;
+  font-size: .88rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.task-reward-row strong .task-av-coin-mark { width: 25px; height: 25px; }
+.task-reward-row strong em {
+  color: #d8c49a;
+  font-size: .67rem;
+  font-style: normal;
+  font-weight: 750;
+}
+.task-earned-panel { padding: 8px 14px 14px; border-color: rgba(229, 194, 122, .34); }
+.task-earned-list { margin: 0; padding: 0; border: 0; }
+.task-claim-button {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 13px;
+  border: 1px solid #f2d58f;
+  border-radius: 10px;
+  color: #172b3e;
+  background: linear-gradient(180deg, #f4d994, #c99c4e);
+  box-shadow: 0 5px 13px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.55);
+  font-size: .78rem;
+  font-weight: 950;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.task-claim-button:hover { color: #10263c; background: linear-gradient(180deg, #f7e3ac, #d6ad60); }
+.task-claim-button:active { transform: translateY(1px); }
+
+@media (max-width: 420px) {
+  .task-screen { padding-right: 13px; padding-left: 13px; }
+  .task-card { grid-template-columns: 38px minmax(0, 1fr) auto; gap: 9px; padding: 12px 10px; }
+  .task-card-icon { width: 36px; height: 36px; }
+  .task-card-copy strong { font-size: .87rem; }
+  .task-status { max-width: 96px; padding: 5px 6px; font-size: .53rem; }
+  .daily-reward-day { grid-template-columns: minmax(60px, .68fr) minmax(0, 1.7fr) auto; gap: 6px; min-height: 68px; padding-right: 7px; }
+  .daily-reward-day-name { font-size: .76rem; }
+  .daily-reward-values { gap: 5px; font-size: .67rem; }
+  .daily-reward-coin img { width: 22px; height: 22px; }
+  .daily-reward-coin strong { font-size: .8rem; }
+  .daily-reward-chest-icon { width: 31px; height: 31px; flex-basis: 31px; }
+  .daily-reward-status { padding: 4px 5px; font-size: .49rem; }
+  .task-reward-panel,
+  .task-earned-panel { padding-right: 11px; padding-left: 11px; }
+  .task-reward-panel .task-reward-row > span,
+  .task-earned-list .task-reward-row > span { font-size: .75rem; }
+  .task-reward-panel .task-reward-row strong,
+  .task-earned-list .task-reward-row strong { font-size: .82rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task-card { transition: none; }
+}
+
+/* Strict mode-owned Game Mode Home panel visibility */
+#game-mode-home-panel[hidden] { display: none !important; }
+#game-mode-home-panel:not([hidden]) { display: contents; }
+
+
+/* GAME MODE ONLY — Royal Quest Journal: parchment, antique gold, and a clear heading hierarchy. */
+.task-screen {
+  color: #49331e !important;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(255,255,255,.72), transparent 58%),
+    linear-gradient(135deg, #f8efd9 0%, #efe0bc 48%, #e7d2a7 100%) !important;
+  box-shadow: inset 0 0 0 1px rgba(132,93,43,.2), inset 0 0 42px rgba(124,83,36,.08);
+}
+.task-screen::before {
+  position: fixed;
+  inset: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+  z-index: 0;
+  border: 1px solid rgba(154,112,55,.42);
+  border-radius: 15px;
+  content: "";
+  pointer-events: none;
+}
+.task-screen > * { position: relative; z-index: 1; }
+.task-page-header {
+  justify-content: center !important;
+  min-height: 56px !important;
+  margin-bottom: 17px !important;
+  padding: 2px 48px 15px !important;
+  border-bottom: 1px solid rgba(150,108,52,.38) !important;
+}
+.task-page-header::after {
+  background: linear-gradient(90deg, transparent, rgba(164,119,55,.55), transparent) !important;
+}
+.task-page-header .task-back-btn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-color: rgba(150,108,52,.4) !important;
+  color: #6e4b25 !important;
+  background: linear-gradient(145deg,#fff9e9,#ead9b5) !important;
+  box-shadow: 0 2px 5px rgba(92,65,32,.08), inset 0 1px #fff !important;
+}
+.task-page-header h2 {
+  color: #56381d !important;
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-size: clamp(1.18rem, 4.7vw, 1.45rem) !important;
+  font-weight: 900 !important;
+  letter-spacing: .08em !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  text-shadow: 0 1px rgba(255,255,255,.65) !important;
+}
+.task-wallet-panel {
+  min-height: 112px !important;
+  margin: 0 auto 18px !important;
+  border: 1px solid rgba(164,119,55,.47) !important;
+  border-radius: 15px !important;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(221,185,113,.18), transparent 70%),
+    linear-gradient(145deg,#fff9e9,#ecddbd) !important;
+  box-shadow: 0 7px 16px rgba(93,65,32,.08), inset 0 1px #fff !important;
+}
+.task-wallet-panel::before,
+.task-wallet-panel::after { color: rgba(157,112,51,.45) !important; }
+.task-wallet-panel .shop-wallet-logo { width: 54px !important; height: 54px !important; filter: drop-shadow(0 2px 4px rgba(97,67,32,.16)); }
+.task-wallet-panel .shop-wallet-value { color: #51361b !important; font-size: 1.2rem !important; text-shadow: none !important; }
+.task-wallet-panel .shop-wallet-label { color: #85602e !important; }
+.task-list,
+.daily-challenge-content,
+.daily-reward-content { width: min(100%, 820px) !important; margin-right: auto !important; margin-left: auto !important; }
+.task-list { gap: 12px !important; }
+.task-card {
+  border: 1px solid rgba(160,116,54,.38) !important;
+  border-radius: 13px !important;
+  color: #4d351e !important;
+  background: linear-gradient(145deg,#fff9eb,#f0e2c4) !important;
+  box-shadow: 0 6px 14px rgba(91,64,31,.075), inset 0 1px rgba(255,255,255,.95) !important;
+}
+.task-card::before { background: linear-gradient(90deg,transparent,rgba(167,123,64,.4),transparent) !important; }
+.task-card-icon {
+  border: 1px solid rgba(164,119,55,.32) !important;
+  color: #91642c !important;
+  background: linear-gradient(145deg,#fbefcf,#e7d2a6) !important;
+}
+.task-card-copy strong { color: #55391d !important; font-family: Georgia, 'Times New Roman', serif; }
+.task-card-copy .task-card-kicker { color: #9a7139 !important; }
+.task-card-copy small { color: #80613b !important; }
+.task-status,
+#daily-challenge-card .task-status:where(:not(:empty)) {
+  border-color: rgba(164,119,55,.42) !important;
+  color: #795526 !important;
+  background: rgba(211,177,113,.17) !important;
+}
+.task-card:focus-visible,
+.daily-reward-day:focus-visible { outline: 2px solid rgba(159,112,42,.65) !important; }
+.daily-reward-day {
+  border-color: rgba(164,119,55,.28) !important;
+  color: #4d351e !important;
+  background: linear-gradient(145deg,#fff9eb,#f1e3c6) !important;
+  box-shadow: 0 3px 9px rgba(91,64,31,.045), inset 0 1px #fff !important;
+}
+.daily-reward-day.available {
+  border-color: rgba(165,119,53,.63) !important;
+  background: linear-gradient(110deg,#f5e5bf,#fff7e4) !important;
+  box-shadow: inset 3px 0 #b9873d, 0 5px 13px rgba(93,65,32,.08) !important;
+}
+.daily-reward-day-name { color: #63421f !important; }
+.daily-reward-values { color: #71512c !important; }
+.daily-reward-coin strong { color: #5a3c1d !important; }
+.daily-reward-box { color: #755a35 !important; }
+.daily-reward-status {
+  border-color: rgba(164,119,55,.25) !important;
+  color: #80623d !important;
+  background: rgba(255,255,255,.42) !important;
+}
+.daily-reward-day.available .daily-reward-status {
+  border-color: rgba(164,119,55,.45) !important;
+  color: #6e4a21 !important;
+  background: rgba(217,181,111,.24) !important;
+}
+.daily-reward-day.claimed .daily-reward-status { color: #55714f !important; background: rgba(123,161,112,.12) !important; }
+.daily-reward-day.missed .daily-reward-status { color: #956d60 !important; }
+.task-challenge-summary,
+.task-reward-panel,
+.task-earned-panel {
+  border: 1px solid rgba(164,119,55,.32) !important;
+  border-radius: 14px !important;
+  color: #4c351f !important;
+  background: linear-gradient(145deg,#fff9eb,#f0e1c1) !important;
+  box-shadow: 0 6px 15px rgba(91,64,31,.065), inset 0 1px #fff !important;
+}
+.task-challenge-summary { border-color: rgba(164,119,55,.46) !important; background: radial-gradient(ellipse at 50% 0,rgba(221,185,113,.2),transparent 68%),linear-gradient(145deg,#fff9eb,#f0e1c1) !important; }
+.task-challenge-summary h3,
+.task-reward-panel h3 {
+  color: #57391e !important;
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-size: 1rem !important;
+  font-weight: 900 !important;
+  letter-spacing: .045em !important;
+  text-align: center !important;
+}
+.task-challenge-summary h3::after,
+.task-reward-panel h3::after {
+  display: block;
+  width: min(160px, 45%);
+  height: 1px;
+  margin: 9px auto 0;
+  content: "";
+  background: linear-gradient(90deg,transparent,#b4884b,transparent);
+}
+.task-challenge-intro p { color: #765a37 !important; }
+.task-result-score { color: #896537 !important; }
+.task-result-total { color: #54391d !important; }
+.task-result-total strong { color: #563a1e !important; text-shadow: none !important; }
+.task-summary-item { color: #8a632f !important; }
+.task-reward-panel h3 { border-bottom-color: rgba(164,119,55,.24) !important; }
+.task-reward-panel .task-reward-row,
+.task-earned-list .task-reward-row { border-bottom-color: rgba(164,119,55,.18) !important; }
+.task-reward-panel .task-reward-row > span,
+.task-earned-list .task-reward-row > span { color: #725537 !important; }
+.task-reward-panel .task-reward-row strong,
+.task-earned-list .task-reward-row strong { color: #53381d !important; }
+.task-reward-row strong em { color: #89683e !important; }
+.task-earned-panel { border-color: rgba(164,119,55,.45) !important; }
+.task-claim-button {
+  border-color: #a87832 !important;
+  border-radius: 10px !important;
+  color: #3d2914 !important;
+  background: linear-gradient(180deg,#f7e5b6,#d3aa62) !important;
+  box-shadow: 0 5px 12px rgba(111,76,34,.16), inset 0 1px rgba(255,255,255,.72) !important;
+}
+@media (min-width: 760px) {
+  .task-screen { padding-right: 28px; padding-left: 28px; }
+  .task-wallet-panel { width: min(100%, 440px); }
+  .task-list { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 420px) {
+  .task-page-header { padding-right: 42px !important; padding-left: 42px !important; }
+  .task-page-header h2 { font-size: 1.08rem !important; }
+  .task-wallet-panel { min-height: 100px !important; }
+  .daily-reward-day { grid-template-columns: minmax(60px,.68fr) minmax(0,1.7fr) auto; }
+}
